@@ -18,7 +18,7 @@ The pages are generated. **Edit files in `_src/`, then run `python3 _src/build.p
 - `assets/`: logo, icons, photos, video
 
 ## Before launch, replace the placeholders
-1. **Testimonials and results**: the names, quotes and case-study numbers are made up. Swap them for real ones as soon as you have them.
+1. **Testimonials and results**: removed until real ones exist (the made-up ones are in git history). `/results/` now redirects to the homepage; add a real results page back under `_src/pages/` when you have client quotes and numbers.
 2. **Contact details**: `hello@yugrowagency.com` in `index.html`.
 3. **Contact form**: sends leads through Web3Forms (web3forms.com) to hello@yugrowagency.com. The access key is in `index.html`. If the service is unreachable, visitors get a one-tap email fallback.
 

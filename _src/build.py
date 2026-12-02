@@ -32,7 +32,7 @@ def include(text):
 
 # Version tag = hash of the CSS/JS files, so it changes only when they change
 h = hashlib.sha1()
-for f in ['styles.css', 'script.js', 'i18n.js', 'analytics.js', 'fx.js', 'i18n/bs.json', 'i18n/de.json', 'i18n/es.json']:
+for f in ['styles.css', 'script.js', 'i18n.js', 'analytics.js', 'i18n/bs.json', 'i18n/de.json', 'i18n/es.json']:
     h.update((ROOT / f).read_bytes())
 version = h.hexdigest()[:10]
 

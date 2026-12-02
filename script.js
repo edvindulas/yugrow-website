@@ -69,43 +69,55 @@ if (heroVideo && !reduce) {
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 }
 
-// Animated number counters
-function runCounter(el) {
-  const target = parseFloat(el.dataset.count);
-  const decimals = parseInt(el.dataset.decimals || '0', 10);
-  if (reduce) { el.textContent = target.toFixed(decimals); return; }
-  const start = performance.now();
-  const dur = 2600;
-  const tick = now => {
-    const p = Math.min((now - start) / dur, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = (target * eased).toFixed(decimals);
-    if (p < 1) requestAnimationFrame(tick);
+// Motion that can never hide content.
+// Everything is fully visible in the HTML and CSS. When an element scrolls into view it gets
+// the class "play", which only animates decoration (bars, lines, icons) or replays a number
+// from 0 to the value already written in the page. If anything fails, the page simply stays still.
+(function () {
+  if (reduce) return;
+  const root = document.documentElement;
+  root.classList.add('motion');
+
+  // numbers: count up to the value already in the page, then restore the exact original text
+  function countUp(el) {
+    if (el.dataset.counted) return;
+    el.dataset.counted = '1';
+    const original = el.textContent;
+    const m = original.match(/^(\D*)(\d+(?:[.,]\d+)?)(.*)$/s);
+    if (!m) return;
+    const target = parseFloat(m[2].replace(',', '.'));
+    const decimals = (m[2].split(/[.,]/)[1] || '').length;
+    const t0 = performance.now(), dur = 1600;
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = k < 1 ? m[1] + (target * e).toFixed(decimals) + m[3] : original;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  const play = el => {
+    el.classList.add('play');
+    el.querySelectorAll('[data-count], .case-num').forEach(countUp);
+    if (el.matches('[data-count], .case-num')) countUp(el);
   };
-  requestAnimationFrame(tick);
-}
 
-// Reveal-on-scroll + counters
-const revealTargets = document.querySelectorAll('.section-head, .card, .case, .quote, .steps li, .panel, .ai-list li, .faq details, .form, .stat, .pillars li, .browser, .variant, .about-facts li, .founder');
-revealTargets.forEach(el => el.classList.add('reveal'));
+  const targets = document.querySelectorAll('.hero-card, .stats, .journey, .browser, .abtest, .cards .card, .quote, .section-head, .case, .steps li, .about-facts li, .platforms');
+  if (!('IntersectionObserver' in window)) { targets.forEach(play); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    play(en.target);
+    io.unobserve(en.target);
+  }), { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+  targets.forEach(el => io.observe(el));
 
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      // tall elements (taller than the screen on phones) count as visible once 140px shows
-      if (!entry.isIntersecting || (entry.intersectionRatio < 0.2 && entry.intersectionRect.height < 140)) return;
-      entry.target.classList.add('in');
-      entry.target.querySelectorAll?.('[data-count]').forEach(runCounter);
-      if (entry.target.dataset.count) runCounter(entry.target);
-      io.unobserve(entry.target);
-    });
-  }, { threshold: [0.02, 0.05, 0.1, 0.2], rootMargin: '0px 0px -18% 0px' });
-  revealTargets.forEach(el => io.observe(el));
-  document.querySelectorAll('.hero-card [data-count]').forEach(el => io.observe(el));
-} else {
-  revealTargets.forEach(el => el.classList.add('in'));
-  document.querySelectorAll('[data-count]').forEach(runCounter);
-}
+  // header: a firmer edge once the page has scrolled
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
 
 // Contact form (homepage and contact page): sends the lead to Web3Forms, which emails it
 // to hello@yugrowagency.com, then goes to the thank-you page. If the service can't be

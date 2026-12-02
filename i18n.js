@@ -9,7 +9,7 @@
   "gp.d": "Your free growth plan is one form away.",
   "gp.d2": "Your free growth plan is one click away.",
   "js.error2": "We couldn't send your request automatically.",
-  "js.mailto": "Send it by email instead →",
+  "js.mailto": "Send it by email instead",
   "js.sending": "Sending…",
   "js.thanks": "Thanks! We will be in touch within one business day.",
   "js.error": "Something went wrong. Please email hello@yugrowagency.com."
