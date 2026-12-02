@@ -809,8 +809,6 @@ h3 { font-weight: 700; letter-spacing: -.01em; }
 .site-header.scrolled { background: rgba(5, 11, 26, .94); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .9); }
 [data-theme="light"] .site-header.scrolled { background: rgba(255, 255, 255, .95); box-shadow: 0 10px 30px -20px rgba(11, 33, 83, .4); }
 
-/* always-on micro details (small, slow, cheap) */
-.motion .live .dot { animation: ping 2s ease-out infinite; }
 
 /* hero dashboard: the chart draws, pipeline bars fill, numbers count up */
 .motion .hero-card.play .dash-chart .line { stroke-dasharray: 600; animation: drawLine 2s .3s cubic-bezier(.4, 0, .2, 1) both; }
@@ -840,12 +838,7 @@ h3 { font-weight: 700; letter-spacing: -.01em; }
 .motion .stats.play .stat:nth-child(2)::before { animation-delay: .12s; } .motion .stats.play .stat:nth-child(3)::before { animation-delay: .24s; }
 .motion .stats.play .stat:nth-child(4)::before { animation-delay: .36s; }
 
-/* section kickers: a short orange rule draws in before the label */
-.section-head .kicker::before, .team .kicker::before { content: ""; display: inline-block; width: 6px; height: 15px; margin-right: 12px; vertical-align: -2px;
-  background: linear-gradient(var(--blue) 0 52%, transparent 52% 58%, var(--orange) 58%); transform: skewX(-22deg); }
-.motion .section-head .kicker::before { opacity: 0; }
-.motion .section-head.play .kicker::before { animation: slashIn .6s .1s cubic-bezier(.3, 1.5, .5, 1) forwards; }
-@keyframes slashIn { from { opacity: 0; transform: skewX(-22deg) translateY(8px); } to { opacity: 1; transform: skewX(-22deg); } }
+
 
 /* lead journey: the connector fills and each step's icon lights in turn (text stays put) */
 .motion .journey-steps::before { transform: scaleX(0); transform-origin: left; }
@@ -867,13 +860,11 @@ h3 { font-weight: 700; letter-spacing: -.01em; }
 .motion .browser.play .chip { animation: popIn .45s cubic-bezier(.3, 1.5, .5, 1) both; }
 .motion .browser.play .leads div:nth-child(2) .chip { animation-delay: .1s; } .motion .browser.play .leads div:nth-child(3) .chip { animation-delay: .2s; }
 .motion .browser.play .leads div:nth-child(4) .chip { animation-delay: .3s; }
-.motion .browser.play .bb-kpi-hot { animation: glowOnce 1.6s .5s ease-out both; }
 
 /* AI testing panel: budget shifts to the winner, its badge pops */
 .motion .abtest .variant-budget i { transform-origin: left; }
 .motion .abtest.play .variant-budget i { animation: grow 1.4s .3s cubic-bezier(.2, .8, .2, 1) both; }
 .motion .abtest.play .variant-badge { animation: popIn .5s 1.4s cubic-bezier(.3, 1.5, .5, 1) both; }
-.motion .abtest.play .variant.win { animation: glowOnce 1.8s 1.2s ease-out both; }
 
 /* service rows: the top rule draws in; on hover the row answers */
 .cards .card { position: relative; }
@@ -897,9 +888,41 @@ h3 { font-weight: 700; letter-spacing: -.01em; }
 .motion .steps li:nth-child(4).play::after { animation-delay: .36s; }
 .motion .about-facts li { transition: border-left-color .4s; }
 
-/* buttons: the main button gets a soft light sweep on hover only */
-@media (hover: hover) and (pointer: fine) {
-  .btn-orange { position: relative; overflow: hidden; isolation: isolate; }
-  .btn-orange::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-  .btn-orange:hover::after { transform: translateX(120%); }
+
+/* =====================================================================
+   REMOVED AI-SITE GIVEAWAYS
+   No pulsing "live" dots, fake window buttons, grey placeholder blocks,
+   eyebrow labels over every heading, check-circle bullets, star ratings,
+   initials avatars, pill tags on every card or glows.
+   ===================================================================== */
+.kicker { display: none; }
+.section-head { row-gap: 0; }
+.browser-bar { padding: 12px 18px; }
+.browser-bar span { margin-left: 0; }
+.browser-body { grid-template-columns: 1fr; }
+.variant-badge { top: 14px; right: 14px; }
+.variant.win { box-shadow: none; }
+.j-won .j-icon { box-shadow: 0 0 0 6px var(--bg-2); }
+.hero-card { box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .8); }
+
+/* hero points: the logo's two-tone slash instead of check circles */
+.checks li { padding-left: 24px; }
+.checks li::before { width: 6px; height: 15px; top: .38em; left: 3px; border-radius: 0; transform: skewX(-22deg);
+  background: linear-gradient(var(--blue) 0 52%, transparent 52% 58%, var(--orange) 58%); }
+
+/* testimonials: no stars, no initials circles */
+.stars, .avatar { display: none; }
+.quote figcaption strong { font-family: var(--font-display); font-weight: 800; }
+
+/* AI notes on services: a plain line, not a pill */
+.ai-tag { background: none; border: 0; padding: 0; border-radius: 0; font-size: .85rem; color: var(--orange); }
+
+/* service rows without step numbers: services are not steps */
+.cards .card::before { content: none; }
+.cards .card, .cards .card:hover { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.cards .card h3 { grid-column: 1; }
+.cards .card > :not(h3):not(.icon) { grid-column: 2; }
+@media (max-width: 760px) {
+  .cards .card, .cards .card:hover { grid-template-columns: minmax(0, 1fr); }
+  .cards .card h3, .cards .card > :not(h3):not(.icon) { grid-column: 1; }
 }
