@@ -69,43 +69,7 @@ if (heroVideo && !reduce) {
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 }
 
-// Animated number counters
-function runCounter(el) {
-  const target = parseFloat(el.dataset.count);
-  const decimals = parseInt(el.dataset.decimals || '0', 10);
-  if (reduce) { el.textContent = target.toFixed(decimals); return; }
-  const start = performance.now();
-  const dur = 2600;
-  const tick = now => {
-    const p = Math.min((now - start) / dur, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = (target * eased).toFixed(decimals);
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-
-// Reveal-on-scroll + counters
-const revealTargets = document.querySelectorAll('.section-head, .card, .case, .quote, .steps li, .panel, .ai-list li, .faq details, .form, .stat, .pillars li, .browser, .variant, .about-facts li, .founder');
-revealTargets.forEach(el => el.classList.add('reveal'));
-
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      // tall elements (taller than the screen on phones) count as visible once 140px shows
-      if (!entry.isIntersecting || (entry.intersectionRatio < 0.2 && entry.intersectionRect.height < 140)) return;
-      entry.target.classList.add('in');
-      entry.target.querySelectorAll?.('[data-count]').forEach(runCounter);
-      if (entry.target.dataset.count) runCounter(entry.target);
-      io.unobserve(entry.target);
-    });
-  }, { threshold: [0.02, 0.05, 0.1, 0.2], rootMargin: '0px 0px -18% 0px' });
-  revealTargets.forEach(el => io.observe(el));
-  document.querySelectorAll('.hero-card [data-count]').forEach(el => io.observe(el));
-} else {
-  revealTargets.forEach(el => el.classList.add('in'));
-  document.querySelectorAll('[data-count]').forEach(runCounter);
-}
+// Numbers are written in the HTML at their final value: no count-up, no reveal-on-scroll.
 
 // Contact form (homepage and contact page): sends the lead to Web3Forms, which emails it
 // to hello@yugrowagency.com, then goes to the thank-you page. If the service can't be
