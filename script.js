@@ -173,7 +173,7 @@ if (form) {
       const lines = ['Name: ' + (fd.get('name') || ''), 'Email: ' + (fd.get('email') || ''), 'Phone: ' + (fd.get('phone') || ''),
         'Website: ' + (fd.get('website') || ''), 'Needs: ' + interest];
       const mail = document.createElement('a');
-      mail.href = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free growth plan request') + '&body=' + encodeURIComponent(lines.join('\n'));
+      mail.href = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free strategy call request') + '&body=' + encodeURIComponent(lines.join('\n'));
       mail.textContent = t('js.mailto');
       note.textContent = t('js.error2') + ' ';
       note.appendChild(mail);
