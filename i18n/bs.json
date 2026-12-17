@@ -516,7 +516,7 @@
  "chat.ph": "Pišite ovdje",
  "chat.go": "Pošalji poruku",
  "chat.sending": "Šalje se…",
- "chat.done": "Poslano. Hvala, {name}! Javićemo vam se emailom u roku od jednog radnog dana da zakažemo besplatne konsultacije od 30 minuta. Za svaki slučaj provjerite i spam.",
+ "chat.done": "Poslano. Hvala, {name}! Javićemo vam se u roku od jednog radnog dana, na način koji ste izabrali, da zakažemo besplatne konsultacije od 30 minuta.",
  "chat.fail": "Nismo uspjeli automatski poslati.",
  "pv.s2b": "Kada pošaljete kontakt formu ili chat, dobijamo vaše ime, email, broj telefona i web stranicu firme ako ih navedete, u čemu vam treba pomoć, veličinu tima i željeni početak ako odgovorite na ta pitanja, vaš jezik te stranicu s koje ste poslali. Kada nam pišete email, dobijamo vašu poruku i email adresu. Ništa drugo ne tražimo.",
  "chat.qphone": "Hvala. A vaš broj telefona?",

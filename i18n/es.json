@@ -516,7 +516,7 @@
  "chat.ph": "Escribe aquí",
  "chat.go": "Enviar mensaje",
  "chat.sending": "Enviando…",
- "chat.done": "Enviado. ¡Gracias, {name}! Te escribiremos en un día laborable para agendar tu consulta gratuita de 30 minutos. Revisa también el spam por si acaso.",
+ "chat.done": "Enviado. ¡Gracias, {name}! Te contactaremos en un día laborable, como prefieras, para agendar tu consulta gratuita de 30 minutos.",
  "chat.fail": "No pudimos enviarlo automáticamente.",
  "pv.s2b": "Cuando envías el formulario de contacto o el chat, recibimos tu nombre, tu email, tu teléfono y el sitio web de tu empresa si los indicas, en qué necesitas ayuda, el tamaño de tu equipo y cuándo quieres empezar si respondes esas preguntas, tu idioma y la página desde la que lo enviaste. Cuando nos escribes un email, recibimos tu mensaje y tu dirección. No pedimos nada más.",
  "chat.qphone": "Gracias. ¿Y tu número de teléfono?",

@@ -337,7 +337,7 @@ if (form) {
       focus: () => say(['chat.q3']).then(() => choose('size', [['1', 'chat.s1'], ['2', 'chat.s2'], ['3', 'chat.s3'], ['4', 'chat.s4']])),
       size: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
       when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name' })),
-      name: () => say(['chat.q6'], { name: A.name.val }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
+      name: () => say(['chat.q6'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
       email: () => say(['chat.qphone']).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone' })),
       phone: () => say(['chat.qreach']).then(() => choose('reach', [['email', 'chat.r1'], ['call', 'chat.r2'], ['text', 'chat.r3'], ['wa', 'chat.r4']])),
       reach: () => say(['chat.q7']).then(() => ask('website', 'text', { ac: 'organization', label: 'form.website' })),
@@ -376,7 +376,7 @@ if (form) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success !== true) throw new Error(data.message || 'HTTP ' + res.status);
       box.remove();
-      say(['chat.done'], { name: A.name.val });
+      say(['chat.done'], { name: A.name.val.split(/\s+/)[0] });
       if (window.track) window.track('generate_lead', { form: 'chat', interest, form_page: page });
     } catch (err) {
       busy = false;
