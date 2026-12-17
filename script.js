@@ -279,10 +279,12 @@ if (form) {
     return keys.reduce((p, k) => p.then(() => new Promise(res => {
       const dots = bubble('<span class="chat-dots"><i></i><i></i><i></i></span>');
       // Type for a moment that grows with the message, like a person would
-      const wait = Math.min(2400, 900 + tr(k).length * 22);
+      // with a little randomness so it never feels mechanical
+      const jitter = 0.7 + Math.random() * 0.7;
+      const wait = Math.round(Math.min(2600, (700 + tr(k).length * 20) * jitter));
       setTimeout(() => {
         let txt = tr(k); Object.entries(vars || {}).forEach(([a, b]) => { txt = txt.replace('{' + a + '}', esc(b)); });
-        dots.innerHTML = txt; scroll(); setTimeout(res, 350);
+        dots.innerHTML = txt; scroll(); setTimeout(res, 250 + Math.random() * 450);
       }, wait);
     })), Promise.resolve());
   }
