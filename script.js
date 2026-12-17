@@ -245,3 +245,229 @@ if (form) {
     box.addEventListener('focusin', stop, { once: true });
   }
 })();
+
+// ===== Chat-style enquiry: a scripted conversation (no AI) that sends the same lead email as the form =====
+(() => {
+  const ACCESS_KEY = '5cf7ef0c-5605-467c-b3c2-c99f3d4089e8';
+  const tr = k => (window.t ? window.t(k) : k);
+  const en = k => (window.tEn ? window.tEn(k) : k);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 'chat-fab'; fab.setAttribute('aria-haspopup', 'dialog');
+  fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="chat.open">' + tr('chat.open') + '</span>';
+  const panel = document.createElement('section');
+  panel.className = 'chat'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-labelledby', 'chatName');
+  panel.innerHTML =
+    '<header class="chat-top"><span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 198 264"><path d="M136 0H198L131 130H69Z" fill="#1a6dff"/><path d="M64 140H126L62 264H0Z" fill="#ff6a45"/></svg></span>' +
+    '<div><strong id="chatName" data-i18n="chat.name">YU/GROW</strong><small data-i18n="chat.sub">' + tr('chat.sub') + '</small></div>' +
+    '<button type="button" class="chat-x" aria-label="' + esc(tr('chat.close')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>' +
+    '<div class="chat-log" aria-live="polite"></div><div class="chat-reply"></div>';
+  document.body.append(fab, panel);
+  const log = panel.querySelector('.chat-log'), reply = panel.querySelector('.chat-reply');
+
+  const A = {}; // answers: key -> { key, text }
+  let started = false, busy = false, strikes = 0, sent = false;
+  const notes = [];
+
+  // Light checks against joke answers. They can't stop a determined person, but they ask
+  // for a real answer, and leads that needed several retries arrive flagged in the subject.
+  const BLOCK = /\b(poop|poo|shit|fuck\w*|fuk|ass|dick|penis|boobs?|sex|porn\w*|xxx|lol|lmao|asdf\w*|qwerty|test(ing)?|kurac|pi[cč]ka|govno|sranje|jebi\w*|scheisse|schei[sß]e|mierda|puta|caca)\b/i;
+  function junk(v, kind) {
+    const s = v.trim();
+    if (BLOCK.test(s)) return true;
+    if (/(.)\1{3,}/.test(s)) return true;                       // aaaa, !!!!
+    const letters = s.replace(/[^\p{L}]/gu, '');
+    if (letters.length >= 4 && !/[aeiouyäöüáéíóúàèìòùâêîôûåæø]/i.test(letters)) return true; // no vowels: sdfghj
+    if (kind === 'more') return s.length < 12 || s.split(/\s+/).length < 3;
+    if (kind === 'name') return !/^[\p{L}][\p{L}'’ .-]{1,59}$/u.test(s);
+    if (kind === 'company') return s.length < 2;
+    return false;
+  }
+
+  const scroll = () => { log.scrollTop = log.scrollHeight; };
+  function bubble(html, who) {
+    const b = document.createElement('div');
+    b.className = 'chat-msg ' + (who || 'bot');
+    b.innerHTML = html; log.appendChild(b); scroll(); return b;
+  }
+  function say(keys, vars) {
+    talking++;
+    return keys.reduce((p, k) => p.then(() => new Promise(res => {
+      const dots = bubble('<span class="chat-dots"><i></i><i></i><i></i></span>');
+      // Type for a moment that grows with the message, like a person would
+      // with a little randomness so it never feels mechanical
+      const jitter = 0.7 + Math.random() * 0.7;
+      // The typing dots stay up from one message to the next, so the visitor can tell the bot is not finished
+      const wait = Math.round(Math.min(2600, (700 + tr(k).length * 20) * jitter));
+      setTimeout(() => {
+        let txt = tr(k); Object.entries(vars || {}).forEach(([a, b]) => { txt = txt.replace('{' + a + '}', esc(b)); });
+        dots.innerHTML = txt; scroll(); res();
+      }, wait);
+    })), Promise.resolve()).then(() => { talking--; setTimeout(() => { if (!talking && queue.length) handle(queue.shift()); }, 0); });
+  }
+  // One message box stays at the bottom the whole time, like a real chat.
+  // On tap-answer steps, typing works too: it matches an option or counts as "Something else".
+  const bar = document.createElement('form'); bar.className = 'chat-input'; bar.noValidate = true;
+  bar.innerHTML = '<input type="text" autocomplete="off" enterkeyhint="send">' +
+    '<button type="submit" class="chat-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>';
+  reply.appendChild(bar);
+  const inp = bar.querySelector('input'), sendBtn = bar.querySelector('.chat-send');
+  let pending = null, talking = 0;
+  function setBar(type, ac, label) {
+    inp.type = type; inp.autocomplete = ac || 'off';
+    inp.inputMode = type === 'tel' ? 'tel' : type === 'email' ? 'email' : 'text';
+    inp.placeholder = tr('chat.ph'); inp.setAttribute('aria-label', tr(label || 'chat.ph'));
+    sendBtn.setAttribute('aria-label', tr('chat.go'));
+  }
+  setBar('text');
+  function pick(id, val, key, wrap, more, typed) {
+    A[id] = { val, key }; wrap.remove(); pending = null;
+    if (more) { A[id + 'More'] = { val: more }; return next(id); }
+    if (!typed) bubble(esc(tr(key)), 'me');
+    // "Other" and "Not sure yet" always ask the visitor to say more
+    if (val === 'other' || val === 'unsure') say(['chat.qother']).then(() => ask(id + 'More', 'text', { label: 'chat.ph', then: id, check: 'more' }));
+    else next(id);
+  }
+  function choose(id, opts) {
+    // Answer buttons sit right under the question, inside the conversation
+    const wrap = document.createElement('div'); wrap.className = 'chat-opts chat-inline';
+    opts.forEach(([val, key]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = tr(key);
+      b.addEventListener('click', () => pick(id, val, key, wrap));
+      wrap.appendChild(b);
+    });
+    log.appendChild(wrap); scroll();
+    pending = { kind: 'choice', id, opts, wrap };
+    setBar('text');
+  }
+  function ask(id, type, opts) {
+    pending = { kind: 'input', id, type, opts };
+    setBar(type, opts.ac, opts.label);
+    inp.focus({ preventScroll: true });
+  }
+  const norm = v => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N} ]/gu, '').trim();
+  // Visitors can type any time. What they send shows on their side straight away;
+  // if the chat is still typing, the message waits its turn and is answered next.
+  const queue = [];
+  bar.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = inp.value.trim();
+    if (!v) return inp.focus();
+    inp.value = ''; bubble(esc(v), 'me');
+    if (talking) queue.push(v); else handle(v);
+    inp.focus({ preventScroll: true });
+  });
+  function handle(v) {
+    if (!pending) {
+      if (sent) return say(['chat.after']);
+      if (junk(v, '')) { strikes++; return say(['chat.real']); }
+      notes.push(v); return say(['chat.noted']);
+    }
+    if (pending.kind === 'choice') {
+      const { id, opts, wrap } = pending;
+      const n = norm(v);
+      const hit = opts.find(([, key]) => norm(tr(key)) === n) || (n.length >= 3 && opts.find(([, key]) => norm(tr(key)).startsWith(n)));
+      if (hit) return pick(id, hit[0], hit[1], wrap, null, true);
+      const other = opts.find(([val]) => val === 'other' || val === 'unsure');
+      if (!other) {
+        // Their own words are fine here too ("next week", "call after 5pm")
+        if (junk(v, '')) { strikes++; return say(['chat.real']); }
+        A[id] = { val: 'own', text: v }; wrap.remove(); pending = null; return next(id);
+      }
+      if (junk(v, 'more')) { strikes++; return say(['chat.vague']); }
+      return pick(id, other[0], other[1], wrap, v);
+    }
+    const { id, type, opts } = pending;
+    if (opts.check && junk(v, opts.check)) { strikes++; say([opts.check === 'more' ? 'chat.vague' : 'chat.real']); return inp.focus(); }
+    if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
+    if (type === 'tel' && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
+    A[id] = { val: v }; pending = null; setBar('text');
+    next(opts.then || id);
+  }
+
+  const FOCUS = {
+    mk: ['chat.q2mk', [['l', 'chat.mk1'], ['b', 'chat.mk2'], ['a', 'chat.mk3'], ['c', 'chat.mk4'], ['other', 'chat.other']]],
+    bd: ['chat.q2bd', [['b', 'chat.bd1'], ['r', 'chat.bd2'], ['c', 'chat.bd3'], ['n', 'chat.bd4'], ['other', 'chat.other']]],
+    fa: ['chat.q2fa', [['b', 'chat.fa1'], ['p', 'chat.fa2'], ['c', 'chat.fa3'], ['i', 'chat.fa4'], ['other', 'chat.other']]],
+    gen: ['chat.q2gen', [['s', 'chat.g1'], ['g', 'chat.g2'], ['e', 'chat.g3'], ['n', 'chat.g4'], ['other', 'chat.other']]],
+  };
+  function next(after) {
+    const steps = {
+      start: () => say(['chat.hi', 'chat.q1']).then(() => choose('goal', [['mk', 'chat.o.mk'], ['bd', 'chat.o.bd'], ['fa', 'chat.o.fa'], ['all', 'chat.o.all'], ['unsure', 'chat.o.unsure']])),
+      goal: () => { const f = FOCUS[A.goal.val] || FOCUS.gen; say([f[0]]).then(() => choose('focus', f[1])); },
+      focus: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
+      when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name', check: 'name' })),
+      name: () => say(['chat.q6'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
+      email: () => say(['chat.qphone']).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone' })),
+      phone: () => say(['chat.qreach']).then(() => choose('reach', [['email', 'chat.r1'], ['call', 'chat.r2'], ['text', 'chat.r3'], ['wa', 'chat.r4']])),
+      reach: () => say(['chat.q7']).then(() => ask('website', 'text', { ac: 'organization', label: 'form.website', check: 'company' })),
+      website: () => say(['chat.q8']).then(confirm),
+    };
+    (steps[after] || (() => {}))();
+  }
+  function confirm() {
+    pending = null;
+    const box = document.createElement('div'); box.className = 'chat-inline';
+    box.innerHTML = '<div class="chat-opts chat-final"><button type="button" class="btn btn-orange">' + esc(tr('chat.send')) + '</button><button type="button" class="chat-ghost">' + esc(tr('chat.restart')) + '</button></div><p class="chat-legal">' + tr('chat.privacy') + '</p>';
+    log.appendChild(box); scroll();
+    const [send, again] = box.querySelectorAll('button');
+    again.addEventListener('click', restart);
+    send.addEventListener('click', () => submit(send, box));
+  }
+  async function submit(btn, box) {
+    if (busy) return; busy = true; btn.disabled = true; btn.textContent = tr('chat.sending');
+    const interest = en(A.goal.key);
+    const label = x => (x.key ? en(x.key) : x.text);
+    const details = [
+      'Wants to grow: ' + interest + (A.goalMore ? ' (' + A.goalMore.val + ')' : ''),
+      'Focus: ' + en(A.focus.key) + (A.focusMore ? ' (' + A.focusMore.val + ')' : ''),
+      'Timing: ' + label(A.when),
+      'Preferred contact: ' + label(A.reach),
+      'Language: ' + (document.documentElement.lang || 'en'),
+    ].concat(notes.map(n => 'Note: ' + n)).join('\n');
+    const body = {
+      access_key: ACCESS_KEY, subject: (strikes >= 2 ? '[Check: possible joke entry] ' : '') + 'New chat lead from yugrowagency.com', from_name: 'YU/GROW website chat',
+      name: A.name.val, email: A.email.val, phone: A.phone.val, website: A.website.val, preferred_contact: label(A.reach), interest, details, page: location.pathname,
+    };
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+      clearTimeout(tm);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success !== true) throw new Error(data.message || 'HTTP ' + res.status);
+      box.remove();
+      sent = true; pending = null;
+      say(['chat.done'], { name: A.name.val.split(/\s+/)[0] });
+      if (window.track) window.track('generate_lead', { form: 'chat', interest, form_page: page });
+    } catch (err) {
+      busy = false;
+      const mail = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent('Name: ' + A.name.val + '\nEmail: ' + A.email.val + '\nPhone: ' + ((A.phone && A.phone.val) || '') + '\nWebsite: ' + (A.website.val || '') + '\n' + details);
+      box.innerHTML = '<p class="chat-legal">' + esc(tr('chat.fail')) + ' <a href="' + mail + '">' + esc(tr('js.mailto')) + '</a></p>';
+      if (window.track) window.track('form_error', { reason: String(err && err.message || 'error').slice(0, 100), form: 'chat' });
+    }
+  }
+  function restart() { queue.length = 0; Object.keys(A).forEach(k => delete A[k]); log.innerHTML = ''; pending = null; inp.value = ''; setBar('text'); busy = false; strikes = 0; sent = false; notes.length = 0; next('start'); }
+
+  let lastFocus = null;
+  function open(goal) {
+    lastFocus = document.activeElement;
+    panel.hidden = false; fab.hidden = true; document.body.classList.add('chat-open');
+    if (!started) {
+      started = true;
+      if (goal) { say(['chat.hi']).then(() => { A.goal = { val: goal, key: 'chat.o.' + goal }; bubble(esc(tr(A.goal.key)), 'me'); next('goal'); }); }
+      else next('start');
+    } else if (pending && pending.kind === 'input') inp.focus({ preventScroll: true });
+    if (window.track) window.track('chat_open', { form_page: page });
+  }
+  function close() { panel.hidden = true; fab.hidden = false; document.body.classList.remove('chat-open'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  fab.addEventListener('click', () => open());
+  panel.querySelector('.chat-x').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
+
+  // Booking buttons open the chat; the full form stays on the contact page as a fallback
+  document.querySelectorAll('a[href="/contact/"], a[href="#contact"]').forEach(a => {
+    if (page === 'contact' || page === 'thank-you') return;
+    a.addEventListener('click', e => { e.preventDefault(); if (typeof closeMenu === 'function') closeMenu(); open(a.dataset.i18n === 'pk.cta' ? 'all' : undefined); });
+  });
+})();
