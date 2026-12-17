@@ -243,6 +243,8 @@ if (form) {
     timer = setInterval(() => { cur = (cur + 1) % tabs.length; show(cur); }, 6500);
     box.addEventListener('pointerenter', stop, { once: true });
     box.addEventListener('focusin', stop, { once: true });
+    // Scenes differ in height: once the card scrolls out of view, stop rotating so the page below never shifts
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting && timer) stop(); }).observe(box);
   }
 })();
 
