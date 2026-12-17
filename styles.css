@@ -883,3 +883,7 @@ a.pillar h3 { font-size: var(--text-md); font-weight: 700; letter-spacing: 0; }
   .start-steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .start-steps li:not(:last-child)::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: calc(-1 * var(--space-lg) - .1em); transform: translateX(-50%); }
 }
+
+/* Sentence labels in the body face, not mono */
+.start-what { font-family: var(--font-body); font-size: var(--text-md); font-weight: 700; }
+.diagram figcaption, .cover-title { font-family: var(--font-body); font-size: var(--text-sm); }
