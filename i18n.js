@@ -11,6 +11,7 @@
   "js.thanks": "Thanks! We will be in touch within one business day.",
   "js.error": "Something went wrong. Please email hello@yugrowagency.com.",
   "chat.open": "Chat with us",
+  "chat.formalt": "Takes about 2 minutes. Prefer a form? <a href=\"/contact/\" data-form-link>Use the contact page</a>.",
   "chat.name": "YU/GROW",
   "chat.sub": "A few quick questions, then we take it from here",
   "chat.close": "Close chat",

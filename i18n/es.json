@@ -532,5 +532,6 @@
  "chat.real": "Mmm, eso no parece del todo correcto. ¿Puedes revisarlo?",
  "chat.pick": "Toca una de las opciones de arriba o escribe tu respuesta con tus palabras.",
  "chat.noted": "Entendido, lo he añadido a tu mensaje.",
- "chat.after": "¡Gracias! Tus datos ya están con nuestro equipo. Para cualquier otra cosa, escribe a hello@yugrowagency.com."
+ "chat.after": "¡Gracias! Tus datos ya están con nuestro equipo. Para cualquier otra cosa, escribe a hello@yugrowagency.com.",
+ "chat.formalt": "Toma unos 2 minutos. ¿Prefiere un formulario? <a href=\"/contact/\" data-form-link>Use la página de contacto</a>."
 }
