@@ -589,3 +589,77 @@ h3 { font-size: var(--text-title); letter-spacing: -0.01em; line-height: 1.25; f
 .policy a, .form-legal a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .2em; }
 .form-legal { margin: 0; text-align: center; font-size: var(--text-xs); color: var(--color-muted); }
 @media (max-width: 760px) { .policy > li { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Three pillars ===== */
+.pillars-section { border-top: 1px solid var(--color-rule); }
+.pillars-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.pillar { display: grid; gap: var(--space-md); align-content: start; padding-top: var(--space-lg); border-top: 3px solid var(--color-cool); }
+.pillar-2 { border-top-color: var(--color-ink-2); }
+.pillar-3 { border-top-color: var(--color-accent); }
+.pillar h3 { font-size: clamp(1.375rem, 1.1rem + .8vw, 1.875rem); font-weight: 400; letter-spacing: var(--tracking-display); line-height: 1.15; }
+.pillar > p { color: var(--color-muted); margin: 0; }
+.pillar-list { list-style: none; margin: var(--space-xs) 0; padding: 0; border-top: 1px solid var(--color-rule-2); }
+.pillar-list li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
+.pillar .text-link { justify-self: start; }
+section.pillar-section { border-top: 1px solid var(--color-rule); padding-block: var(--section-gap-s); }
+section.pillar-section .rows-head { border-top: 3px solid var(--color-cool); padding-top: var(--space-lg); }
+section.pillar-2 .rows-head { border-top-color: var(--color-ink-2); }
+section.pillar-3 .rows-head { border-top-color: var(--color-accent); }
+.services-top { padding-bottom: var(--space-3xl); }
+.item-rows > li { display: block; padding: var(--space-lg) 0; font-size: var(--text-title); line-height: 1.3; letter-spacing: -0.01em; }
+
+/* Tiers and the workbook */
+.tiers-wrap { margin-top: var(--space-4xl); display: grid; gap: var(--space-md); }
+.tiers-wrap > h3 { font-size: var(--text-section); font-weight: 400; letter-spacing: var(--tracking-display); }
+.tiers-wrap > p:not(.price-note) { color: var(--color-muted); margin: 0; max-width: 60ch; font-size: var(--text-lead); }
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-xl); background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.tier { padding: var(--space-xl); display: grid; gap: var(--space-sm); align-content: start; }
+.tier + .tier { border-left: 1px solid var(--color-rule); }
+.tier:last-child { background: var(--color-accent-soft); box-shadow: inset 0 3px 0 var(--color-accent); }
+.tier-level { font-size: var(--text-sm); color: var(--color-cool-text); font-weight: 700; }
+.tier:last-child .tier-level { color: var(--color-accent-text); }
+.tier h4 { margin: 0; font-size: var(--text-title); font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.tier p { margin: 0; color: var(--color-muted); }
+.price-note { margin: var(--space-sm) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+.workbook { margin-top: var(--space-4xl); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-xl) var(--gap-columns); }
+.workbook-head { grid-column: 1 / -1; display: grid; gap: var(--space-sm); }
+.workbook-head h3 { font-size: var(--text-title); }
+.workbook-head p { margin: 0; color: var(--color-muted); max-width: 60ch; }
+.wb-groups { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule-2); }
+.wb-groups li { display: grid; gap: var(--space-2xs); padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule-2); }
+.wb-groups strong { color: var(--color-cool-text); }
+.wb-groups li:last-child strong { color: var(--color-accent-text); }
+.wb-groups span { font-size: var(--text-sm); color: var(--color-muted); }
+.wb-sheet { margin: 0; background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.wb-sheet figcaption { padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--color-rule); font-size: var(--text-sm); font-weight: 700; }
+.wb-sheet .sample-note { margin: 0; padding: var(--space-sm) var(--space-lg); border-top: 1px solid var(--color-rule); }
+.table-scroll { overflow-x: auto; }
+.wb-sheet table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.wb-sheet th { text-align: left; font-weight: 400; color: var(--color-muted); padding: var(--space-sm) var(--space-lg); white-space: nowrap; }
+.wb-sheet td { padding: var(--space-sm) var(--space-lg); border-top: 1px solid var(--color-rule); white-space: nowrap; color: var(--color-ink-2); }
+.wb-sheet td.num { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+.wb-sheet td b { color: var(--color-cool-text); font-weight: 500; }
+.wb-sheet .row-lead td { background: var(--color-cool-soft); color: var(--color-ink); }
+
+/* The complete package */
+.package { background: var(--color-paper-3); border-block: 1px solid var(--color-rule); }
+.package-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 112px); align-items: center; }
+.package-text { display: grid; gap: var(--space-lg); justify-items: start; }
+.package-text h2 { max-width: 16ch; }
+.package-text .lead { margin: 0; }
+.package-list { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: var(--space-lg); }
+.package-list::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px; background: linear-gradient(var(--color-cool), var(--color-ink-2) 50%, var(--color-accent)); }
+.package-list li { position: relative; padding-left: var(--space-2xl); font-size: var(--text-title); line-height: 1.3; letter-spacing: -0.01em; }
+.package-list li::before { content: ""; position: absolute; left: 0; top: .35em; width: 16px; height: 16px; border-radius: 50%; background: var(--color-paper-3); border: 2px solid var(--color-cool); }
+.package-list .pk-p2::before { border-color: var(--color-ink-2); }
+.package-list .pk-p3::before, .package-list .pk-p4::before { border-color: var(--color-accent); }
+.package-list .pk-p4::before { background: var(--color-accent); }
+.trail .is-ink .node { border-color: var(--color-accent); color: var(--color-accent-text); }
+
+@media (max-width: 960px) {
+  .pillars-grid, .tiers, .package-grid, .workbook { grid-template-columns: minmax(0, 1fr); }
+  .tier + .tier { border-left: 0; border-top: 1px solid var(--color-rule); }
+  .pillars-grid { gap: var(--space-2xl); }
+}
+.form { grid-template-columns: minmax(0, 1fr); }
+.form input, .form select { width: 100%; min-width: 0; }
