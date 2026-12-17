@@ -350,8 +350,7 @@ if (form) {
     const steps = {
       start: () => say(['chat.hi', 'chat.q1']).then(() => choose('goal', [['mk', 'chat.o.mk'], ['bd', 'chat.o.bd'], ['fa', 'chat.o.fa'], ['all', 'chat.o.all'], ['unsure', 'chat.o.unsure']])),
       goal: () => { const f = FOCUS[A.goal.val] || FOCUS.gen; say([f[0]]).then(() => choose('focus', f[1])); },
-      focus: () => say(['chat.q3']).then(() => choose('size', [['1', 'chat.s1'], ['2', 'chat.s2'], ['3', 'chat.s3'], ['4', 'chat.s4']])),
-      size: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
+      focus: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
       when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name', check: 'name' })),
       name: () => say(['chat.q6'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
       email: () => say(['chat.qphone']).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone' })),
@@ -376,7 +375,6 @@ if (form) {
     const details = [
       'Wants to grow: ' + interest + (A.goalMore ? ' (' + A.goalMore.val + ')' : ''),
       'Focus: ' + en(A.focus.key) + (A.focusMore ? ' (' + A.focusMore.val + ')' : ''),
-      'Team size: ' + en(A.size.key),
       'Timing: ' + en(A.when.key),
       'Preferred contact: ' + en(A.reach.key),
       'Language: ' + (document.documentElement.lang || 'en'),

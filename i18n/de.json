@@ -518,7 +518,7 @@
  "chat.sending": "Wird gesendet…",
  "chat.done": "Gesendet. Danke, {name}! Wir melden uns innerhalb eines Werktags auf dem gewünschten Weg, um Ihre kostenlose 30-minütige Beratung zu vereinbaren.",
  "chat.fail": "Das konnten wir nicht automatisch senden.",
- "pv.s2b": "Wenn Sie das Kontaktformular oder den Chat senden, erhalten wir Ihren Namen, Ihre E-Mail-Adresse, Telefonnummer und Firmenwebsite, sofern Sie diese angeben, wobei Sie Hilfe möchten, Teamgröße und gewünschten Start, falls Sie diese Fragen beantworten, Ihre Sprache und die Seite, von der Sie gesendet haben. Wenn Sie uns eine E-Mail schreiben, erhalten wir Ihre Nachricht und Ihre E-Mail-Adresse. Weitere Daten fragen wir nicht ab.",
+ "pv.s2b": "Wenn Sie das Kontaktformular oder den Chat senden, erhalten wir Ihren Namen, Ihre E-Mail-Adresse, Telefonnummer und Firmenwebsite, sofern Sie diese angeben, wobei Sie Hilfe möchten, wann Sie starten möchten, wie wir Sie kontaktieren sollen, Ihre Sprache und die Seite, von der Sie gesendet haben. Wenn Sie uns eine E-Mail schreiben, erhalten wir Ihre Nachricht und Ihre E-Mail-Adresse. Weitere Daten fragen wir nicht ab.",
  "chat.qphone": "Danke. Und Ihre Telefonnummer?",
  "chat.badphone": "Diese Nummer sieht nicht richtig aus. Können Sie sie prüfen?",
  "chat.other": "Etwas anderes",
