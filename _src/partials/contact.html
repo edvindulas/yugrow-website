@@ -9,17 +9,16 @@
             <li data-i18n="contact.clients"><span>Clients</span>Worldwide, with calls in your time zone</li>
           </ul>
         </div>
-        <div class="chat-start" aria-label="Chat with us">
-          <div class="chat-start-top"><span class="chat-start-dot" aria-hidden="true"></span><span data-i18n="chat.name">YU/GROW</span></div>
-          <p class="chat-msg bot" data-i18n="chat.hi">Hi! Let's find the right place to start.</p>
-          <p class="chat-msg bot" data-i18n="chat.q1">What would you like to grow?</p>
-          <div class="chat-opts chat-inline">
-            <button type="button" data-chat-goal="mk" data-i18n="chat.o.mk">More customers</button>
-            <button type="button" data-chat-goal="bd" data-i18n="chat.o.bd">New clients and deals</button>
-            <button type="button" data-chat-goal="fa" data-i18n="chat.o.fa">Clearer numbers</button>
-            <button type="button" data-chat-goal="all" data-i18n="chat.o.all">All three</button>
-            <button type="button" data-chat-goal="unsure" data-i18n="chat.o.unsure">Not sure yet</button>
+        <div class="chat-start">
+          <div class="chat-start-top">
+            <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 198 264"><path d="M136 0H198L131 130H69Z" fill="#1a6dff"/><path d="M64 140H126L62 264H0Z" fill="#ff6a45"/></svg></span>
+            <div><strong data-i18n="chat.name">YU/GROW</strong><small data-i18n="chat.online">Replies within one business day</small></div>
           </div>
+          <div class="chat-start-log" aria-hidden="true">
+            <p class="chat-msg bot" data-i18n="chat.preview">Hi! What would you like to grow?</p>
+            <p class="chat-msg bot"><span class="chat-dots"><i></i><i></i><i></i></span></p>
+          </div>
+          <button type="button" class="btn btn-orange btn-block" data-chat-start data-i18n="chat.startbtn">Start the chat</button>
           <p class="chat-start-note" data-i18n="chat.formalt">Takes about 2 minutes. Prefer a form? <a href="/contact/" data-form-link>Use the contact page</a>.</p>
         </div>
       </div>

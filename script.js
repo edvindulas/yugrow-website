@@ -466,8 +466,8 @@ if (form) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
 
   // Booking buttons open the chat; the full form stays on the contact page as a fallback
-  // The chat starter on the home page: tapping an answer opens the chat with it already picked
-  document.querySelectorAll('[data-chat-goal]').forEach(b => b.addEventListener('click', () => open(b.dataset.chatGoal)));
+  // The chat starter card on the home page opens the chat
+  document.querySelectorAll('[data-chat-start]').forEach(b => b.addEventListener('click', () => open()));
   // Hide the floating button while the starter card is on screen, so the two never overlap
   const starter = document.querySelector('.chat-start');
   if (starter && 'IntersectionObserver' in window) new IntersectionObserver(([en]) => fab.classList.toggle('chat-fab-away', en.isIntersecting)).observe(starter);
