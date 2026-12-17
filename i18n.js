@@ -42,6 +42,8 @@
   "chat.g2": "Growing fast",
   "chat.g3": "Established",
   "chat.g4": "Entering a new market",
+  "chat.other": "Something else",
+  "chat.qother": "Could you tell us a bit more? A sentence or two is plenty.",
   "chat.q3": "How big is your team?",
   "chat.s1": "1 to 10",
   "chat.s2": "11 to 50",

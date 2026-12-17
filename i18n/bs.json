@@ -520,5 +520,7 @@
  "chat.fail": "Nismo uspjeli automatski poslati.",
  "pv.s2b": "Kada pošaljete kontakt formu ili chat, dobijamo vaše ime, email, broj telefona i web stranicu firme ako ih navedete, u čemu vam treba pomoć, veličinu tima i željeni početak ako odgovorite na ta pitanja, vaš jezik te stranicu s koje ste poslali. Kada nam pišete email, dobijamo vašu poruku i email adresu. Ništa drugo ne tražimo.",
  "chat.qphone": "Hvala. I broj telefona, ako je kratak poziv lakši? Ovo možete preskočiti.",
- "chat.badphone": "Taj broj ne izgleda ispravno. Možete li provjeriti?"
+ "chat.badphone": "Taj broj ne izgleda ispravno. Možete li provjeriti?",
+ "chat.other": "Nešto drugo",
+ "chat.qother": "Možete li nam reći malo više? Rečenica ili dvije su sasvim dovoljne."
 }

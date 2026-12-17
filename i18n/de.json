@@ -520,5 +520,7 @@
  "chat.fail": "Das konnten wir nicht automatisch senden.",
  "pv.s2b": "Wenn Sie das Kontaktformular oder den Chat senden, erhalten wir Ihren Namen, Ihre E-Mail-Adresse, Telefonnummer und Firmenwebsite, sofern Sie diese angeben, wobei Sie Hilfe möchten, Teamgröße und gewünschten Start, falls Sie diese Fragen beantworten, Ihre Sprache und die Seite, von der Sie gesendet haben. Wenn Sie uns eine E-Mail schreiben, erhalten wir Ihre Nachricht und Ihre E-Mail-Adresse. Weitere Daten fragen wir nicht ab.",
  "chat.qphone": "Danke. Und eine Telefonnummer, falls ein kurzer Anruf einfacher ist? Das können Sie überspringen.",
- "chat.badphone": "Diese Nummer sieht nicht richtig aus. Können Sie sie prüfen?"
+ "chat.badphone": "Diese Nummer sieht nicht richtig aus. Können Sie sie prüfen?",
+ "chat.other": "Etwas anderes",
+ "chat.qother": "Können Sie uns etwas mehr erzählen? Ein, zwei Sätze reichen."
 }

@@ -291,7 +291,12 @@ if (form) {
     const wrap = document.createElement('div'); wrap.className = 'chat-opts';
     opts.forEach(([val, key]) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = tr(key);
-      b.addEventListener('click', () => { A[id] = { val, key }; bubble(esc(tr(key)), 'me'); reply.innerHTML = ''; next(id); });
+      b.addEventListener('click', () => {
+        A[id] = { val, key }; bubble(esc(tr(key)), 'me'); reply.innerHTML = '';
+        // "Other" and "Not sure yet" always ask the visitor to say more
+        if (val === 'other' || val === 'unsure') say(['chat.qother']).then(() => ask(id + 'More', 'text', { label: 'chat.ph', then: id }));
+        else next(id);
+      });
       wrap.appendChild(b);
     });
     reply.appendChild(wrap);
@@ -310,7 +315,7 @@ if (form) {
       if (!v && !opts.skip) return inp.focus();
       if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
       if (type === 'tel' && v && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
-      A[id] = { val: v }; bubble(esc(v || tr('chat.skip')), 'me'); reply.innerHTML = ''; next(id);
+      A[id] = { val: v }; bubble(esc(v || tr('chat.skip')), 'me'); reply.innerHTML = ''; next(opts.then || id);
     });
     const sk = f.querySelector('.chat-skip');
     if (sk) sk.addEventListener('click', () => { A[id] = { val: '' }; bubble(esc(tr('chat.skip')), 'me'); reply.innerHTML = ''; next(id); });
@@ -318,10 +323,10 @@ if (form) {
   }
 
   const FOCUS = {
-    mk: ['chat.q2mk', [['l', 'chat.mk1'], ['b', 'chat.mk2'], ['a', 'chat.mk3'], ['c', 'chat.mk4']]],
-    bd: ['chat.q2bd', [['b', 'chat.bd1'], ['r', 'chat.bd2'], ['c', 'chat.bd3'], ['n', 'chat.bd4']]],
-    fa: ['chat.q2fa', [['b', 'chat.fa1'], ['p', 'chat.fa2'], ['c', 'chat.fa3'], ['i', 'chat.fa4']]],
-    gen: ['chat.q2gen', [['s', 'chat.g1'], ['g', 'chat.g2'], ['e', 'chat.g3'], ['n', 'chat.g4']]],
+    mk: ['chat.q2mk', [['l', 'chat.mk1'], ['b', 'chat.mk2'], ['a', 'chat.mk3'], ['c', 'chat.mk4'], ['other', 'chat.other']]],
+    bd: ['chat.q2bd', [['b', 'chat.bd1'], ['r', 'chat.bd2'], ['c', 'chat.bd3'], ['n', 'chat.bd4'], ['other', 'chat.other']]],
+    fa: ['chat.q2fa', [['b', 'chat.fa1'], ['p', 'chat.fa2'], ['c', 'chat.fa3'], ['i', 'chat.fa4'], ['other', 'chat.other']]],
+    gen: ['chat.q2gen', [['s', 'chat.g1'], ['g', 'chat.g2'], ['e', 'chat.g3'], ['n', 'chat.g4'], ['other', 'chat.other']]],
   };
   function next(after) {
     const steps = {
@@ -348,8 +353,8 @@ if (form) {
     if (busy) return; busy = true; btn.disabled = true; btn.textContent = tr('chat.sending');
     const interest = en(A.goal.key);
     const details = [
-      'Wants to grow: ' + interest,
-      'Focus: ' + en(A.focus.key),
+      'Wants to grow: ' + interest + (A.goalMore ? ' (' + A.goalMore.val + ')' : ''),
+      'Focus: ' + en(A.focus.key) + (A.focusMore ? ' (' + A.focusMore.val + ')' : ''),
       'Team size: ' + en(A.size.key),
       'Timing: ' + en(A.when.key),
       'Language: ' + (document.documentElement.lang || 'en'),
