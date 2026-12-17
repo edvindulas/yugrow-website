@@ -291,6 +291,7 @@ if (form) {
     b.innerHTML = html; log.appendChild(b); scroll(); return b;
   }
   function say(keys, vars) {
+    talking++;
     return keys.reduce((p, k) => p.then(() => new Promise(res => {
       const dots = bubble('<span class="chat-dots"><i></i><i></i><i></i></span>');
       // Type for a moment that grows with the message, like a person would
@@ -301,44 +302,72 @@ if (form) {
         let txt = tr(k); Object.entries(vars || {}).forEach(([a, b]) => { txt = txt.replace('{' + a + '}', esc(b)); });
         dots.innerHTML = txt; scroll(); setTimeout(res, 250 + Math.random() * 450);
       }, wait);
-    })), Promise.resolve());
+    })), Promise.resolve()).then(() => { talking--; });
+  }
+  // One message box stays at the bottom the whole time, like a real chat.
+  // On tap-answer steps, typing works too: it matches an option or counts as "Something else".
+  const bar = document.createElement('form'); bar.className = 'chat-input'; bar.noValidate = true;
+  bar.innerHTML = '<input type="text" autocomplete="off" enterkeyhint="send">' +
+    '<button type="submit" class="chat-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>';
+  reply.appendChild(bar);
+  const inp = bar.querySelector('input'), sendBtn = bar.querySelector('.chat-send');
+  let pending = null, talking = 0;
+  function setBar(type, ac, label) {
+    inp.type = type; inp.autocomplete = ac || 'off';
+    inp.inputMode = type === 'tel' ? 'tel' : type === 'email' ? 'email' : 'text';
+    inp.placeholder = tr('chat.ph'); inp.setAttribute('aria-label', tr(label || 'chat.ph'));
+    sendBtn.setAttribute('aria-label', tr('chat.go'));
+  }
+  setBar('text');
+  function pick(id, val, key, wrap, more) {
+    A[id] = { val, key }; wrap.remove(); pending = null;
+    if (more) { A[id + 'More'] = { val: more }; bubble(esc(more), 'me'); return next(id); }
+    bubble(esc(tr(key)), 'me');
+    // "Other" and "Not sure yet" always ask the visitor to say more
+    if (val === 'other' || val === 'unsure') say(['chat.qother']).then(() => ask(id + 'More', 'text', { label: 'chat.ph', then: id, check: 'more' }));
+    else next(id);
   }
   function choose(id, opts) {
-    reply.innerHTML = '';
     // Answer buttons sit right under the question, inside the conversation
     const wrap = document.createElement('div'); wrap.className = 'chat-opts chat-inline';
     opts.forEach(([val, key]) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = tr(key);
-      b.addEventListener('click', () => {
-        A[id] = { val, key }; wrap.remove(); bubble(esc(tr(key)), 'me'); reply.innerHTML = '';
-        // "Other" and "Not sure yet" always ask the visitor to say more
-        if (val === 'other' || val === 'unsure') say(['chat.qother']).then(() => ask(id + 'More', 'text', { label: 'chat.ph', then: id, check: 'more' }));
-        else next(id);
-      });
+      b.addEventListener('click', () => pick(id, val, key, wrap));
       wrap.appendChild(b);
     });
     log.appendChild(wrap); scroll();
+    pending = { kind: 'choice', id, opts, wrap };
+    setBar('text');
   }
   function ask(id, type, opts) {
-    reply.innerHTML = '';
-    const f = document.createElement('form'); f.className = 'chat-input'; f.noValidate = true;
-    f.innerHTML = '<input type="' + type + '" autocomplete="' + (opts.ac || 'off') + '" placeholder="' + esc(tr('chat.ph')) + '" aria-label="' + esc(tr(opts.label)) + '">' +
-      (opts.skip ? '<button type="button" class="chat-skip">' + esc(tr('chat.skip')) + '</button>' : '') +
-      '<button type="submit" class="chat-send" aria-label="' + esc(tr('chat.go')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>';
-    const inp = f.querySelector('input');
-    f.addEventListener('submit', e => {
-      e.preventDefault();
-      const v = inp.value.trim();
-      if (!v && !opts.skip) return inp.focus();
-      if (opts.check && junk(v, opts.check)) { strikes++; inp.value = ''; say([opts.check === 'more' ? 'chat.vague' : 'chat.real']); return inp.focus(); }
-      if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
-      if (type === 'tel' && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
-      A[id] = { val: v }; bubble(esc(v || tr('chat.skip')), 'me'); reply.innerHTML = ''; next(opts.then || id);
-    });
-    const sk = f.querySelector('.chat-skip');
-    if (sk) sk.addEventListener('click', () => { A[id] = { val: '' }; bubble(esc(tr('chat.skip')), 'me'); reply.innerHTML = ''; next(id); });
-    reply.appendChild(f); inp.focus({ preventScroll: true });
+    pending = { kind: 'input', id, type, opts };
+    setBar(type, opts.ac, opts.label);
+    inp.focus({ preventScroll: true });
   }
+  const norm = v => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N} ]/gu, '').trim();
+  bar.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = inp.value.trim();
+    if (!v || talking) return inp.focus();
+    if (!pending) { inp.value = ''; return say(['chat.pick']); }
+    if (pending.kind === 'choice') {
+      const { id, opts, wrap } = pending;
+      const n = norm(v);
+      const hit = opts.find(([, key]) => norm(tr(key)) === n) || (n.length >= 3 && opts.find(([, key]) => norm(tr(key)).startsWith(n)));
+      if (hit) { inp.value = ''; return pick(id, hit[0], hit[1], wrap); }
+      const other = opts.find(([val]) => val === 'other' || val === 'unsure');
+      if (!other) { inp.value = ''; return say(['chat.pick']); }
+      if (junk(v, 'more')) { strikes++; inp.value = ''; return say(['chat.vague']); }
+      inp.value = '';
+      return pick(id, other[0], other[1], wrap, v);
+    }
+    const { id, type, opts } = pending;
+    if (opts.check && junk(v, opts.check)) { strikes++; inp.value = ''; say([opts.check === 'more' ? 'chat.vague' : 'chat.real']); return inp.focus(); }
+    if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
+    if (type === 'tel' && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
+    A[id] = { val: v }; inp.value = ''; pending = null; setBar('text');
+    bubble(esc(v), 'me'); next(opts.then || id);
+  });
 
   const FOCUS = {
     mk: ['chat.q2mk', [['l', 'chat.mk1'], ['b', 'chat.mk2'], ['a', 'chat.mk3'], ['c', 'chat.mk4'], ['other', 'chat.other']]],
@@ -361,7 +390,7 @@ if (form) {
     (steps[after] || (() => {}))();
   }
   function confirm() {
-    reply.innerHTML = '';
+    pending = null;
     const box = document.createElement('div'); box.className = 'chat-inline';
     box.innerHTML = '<div class="chat-opts chat-final"><button type="button" class="btn btn-orange">' + esc(tr('chat.send')) + '</button><button type="button" class="chat-ghost">' + esc(tr('chat.restart')) + '</button></div><p class="chat-legal">' + tr('chat.privacy') + '</p>';
     log.appendChild(box); scroll();
@@ -399,7 +428,7 @@ if (form) {
       if (window.track) window.track('form_error', { reason: String(err && err.message || 'error').slice(0, 100), form: 'chat' });
     }
   }
-  function restart() { Object.keys(A).forEach(k => delete A[k]); log.innerHTML = ''; reply.innerHTML = ''; busy = false; strikes = 0; next('start'); }
+  function restart() { Object.keys(A).forEach(k => delete A[k]); log.innerHTML = ''; pending = null; inp.value = ''; setBar('text'); busy = false; strikes = 0; next('start'); }
 
   let lastFocus = null;
   function open(goal) {
@@ -409,7 +438,7 @@ if (form) {
       started = true;
       if (goal) { say(['chat.hi']).then(() => { A.goal = { val: goal, key: 'chat.o.' + goal }; bubble(esc(tr(A.goal.key)), 'me'); next('goal'); }); }
       else next('start');
-    } else { const f = reply.querySelector('input'); if (f) f.focus({ preventScroll: true }); }
+    } else if (pending && pending.kind === 'input') inp.focus({ preventScroll: true });
     if (window.track) window.track('chat_open', { form_page: page });
   }
   function close() { panel.hidden = true; fab.hidden = false; document.body.classList.remove('chat-open'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }

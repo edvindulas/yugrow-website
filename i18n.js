@@ -46,6 +46,7 @@
   "chat.qother": "Could you tell us a bit more? A sentence or two is plenty.",
   "chat.vague": "Could you add a bit more detail about your business or what you're hoping for? That helps us prepare.",
   "chat.real": "Hmm, that doesn't look quite right. Could you check it?",
+  "chat.pick": "Tap one of the options above, or type your answer in your own words.",
   "chat.q3": "How big is your team?",
   "chat.s1": "1 to 10",
   "chat.s2": "11 to 50",

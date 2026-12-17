@@ -529,5 +529,6 @@
  "chat.r3": "Mensaje de texto",
  "chat.r4": "WhatsApp",
  "chat.vague": "¿Puedes añadir un poco más sobre tu negocio o lo que buscas? Nos ayuda a prepararnos.",
- "chat.real": "Mmm, eso no parece del todo correcto. ¿Puedes revisarlo?"
+ "chat.real": "Mmm, eso no parece del todo correcto. ¿Puedes revisarlo?",
+ "chat.pick": "Toca una de las opciones de arriba o escribe tu respuesta con tus palabras."
 }
