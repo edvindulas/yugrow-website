@@ -527,5 +527,7 @@
  "chat.r1": "Email",
  "chat.r2": "Telefonski poziv",
  "chat.r3": "SMS poruka",
- "chat.r4": "WhatsApp"
+ "chat.r4": "WhatsApp",
+ "chat.vague": "Možete li dodati malo više detalja o vašem poslovanju ili onome što želite postići? To nam pomaže da se pripremimo.",
+ "chat.real": "Hmm, to ne izgleda baš ispravno. Možete li provjeriti?"
 }

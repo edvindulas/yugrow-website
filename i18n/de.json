@@ -527,5 +527,7 @@
  "chat.r1": "E-Mail",
  "chat.r2": "Anruf",
  "chat.r3": "SMS",
- "chat.r4": "WhatsApp"
+ "chat.r4": "WhatsApp",
+ "chat.vague": "Können Sie etwas mehr zu Ihrem Unternehmen oder Ihrem Ziel sagen? Das hilft uns bei der Vorbereitung.",
+ "chat.real": "Hmm, das sieht nicht ganz richtig aus. Können Sie es prüfen?"
 }

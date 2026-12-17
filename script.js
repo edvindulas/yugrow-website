@@ -267,7 +267,22 @@ if (form) {
   const log = panel.querySelector('.chat-log'), reply = panel.querySelector('.chat-reply');
 
   const A = {}; // answers: key -> { key, text }
-  let started = false, busy = false;
+  let started = false, busy = false, strikes = 0;
+
+  // Light checks against joke answers. They can't stop a determined person, but they ask
+  // for a real answer, and leads that needed several retries arrive flagged in the subject.
+  const BLOCK = /\b(poop|poo|shit|fuck\w*|fuk|ass|dick|penis|boobs?|sex|porn\w*|xxx|lol|lmao|asdf\w*|qwerty|test(ing)?|kurac|pi[cč]ka|govno|sranje|jebi\w*|scheisse|schei[sß]e|mierda|puta|caca)\b/i;
+  function junk(v, kind) {
+    const s = v.trim();
+    if (BLOCK.test(s)) return true;
+    if (/(.)\1{3,}/.test(s)) return true;                       // aaaa, !!!!
+    const letters = s.replace(/[^\p{L}]/gu, '');
+    if (letters.length >= 4 && !/[aeiouyäöüáéíóúàèìòùâêîôûåæø]/i.test(letters)) return true; // no vowels: sdfghj
+    if (kind === 'more') return s.length < 12 || s.split(/\s+/).length < 3;
+    if (kind === 'name') return !/^[\p{L}][\p{L}'’ .-]{1,59}$/u.test(s);
+    if (kind === 'company') return s.length < 2;
+    return false;
+  }
 
   const scroll = () => { log.scrollTop = log.scrollHeight; };
   function bubble(html, who) {
@@ -297,7 +312,7 @@ if (form) {
       b.addEventListener('click', () => {
         A[id] = { val, key }; wrap.remove(); bubble(esc(tr(key)), 'me'); reply.innerHTML = '';
         // "Other" and "Not sure yet" always ask the visitor to say more
-        if (val === 'other' || val === 'unsure') say(['chat.qother']).then(() => ask(id + 'More', 'text', { label: 'chat.ph', then: id }));
+        if (val === 'other' || val === 'unsure') say(['chat.qother']).then(() => ask(id + 'More', 'text', { label: 'chat.ph', then: id, check: 'more' }));
         else next(id);
       });
       wrap.appendChild(b);
@@ -315,6 +330,7 @@ if (form) {
       e.preventDefault();
       const v = inp.value.trim();
       if (!v && !opts.skip) return inp.focus();
+      if (opts.check && junk(v, opts.check)) { strikes++; inp.value = ''; say([opts.check === 'more' ? 'chat.vague' : 'chat.real']); return inp.focus(); }
       if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
       if (type === 'tel' && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
       A[id] = { val: v }; bubble(esc(v || tr('chat.skip')), 'me'); reply.innerHTML = ''; next(opts.then || id);
@@ -336,11 +352,11 @@ if (form) {
       goal: () => { const f = FOCUS[A.goal.val] || FOCUS.gen; say([f[0]]).then(() => choose('focus', f[1])); },
       focus: () => say(['chat.q3']).then(() => choose('size', [['1', 'chat.s1'], ['2', 'chat.s2'], ['3', 'chat.s3'], ['4', 'chat.s4']])),
       size: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
-      when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name' })),
+      when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name', check: 'name' })),
       name: () => say(['chat.q6'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
       email: () => say(['chat.qphone']).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone' })),
       phone: () => say(['chat.qreach']).then(() => choose('reach', [['email', 'chat.r1'], ['call', 'chat.r2'], ['text', 'chat.r3'], ['wa', 'chat.r4']])),
-      reach: () => say(['chat.q7']).then(() => ask('website', 'text', { ac: 'organization', label: 'form.website' })),
+      reach: () => say(['chat.q7']).then(() => ask('website', 'text', { ac: 'organization', label: 'form.website', check: 'company' })),
       website: () => say(['chat.q8']).then(confirm),
     };
     (steps[after] || (() => {}))();
@@ -366,7 +382,7 @@ if (form) {
       'Language: ' + (document.documentElement.lang || 'en'),
     ].join('\n');
     const body = {
-      access_key: ACCESS_KEY, subject: 'New chat lead from yugrowagency.com', from_name: 'YU/GROW website chat',
+      access_key: ACCESS_KEY, subject: (strikes >= 2 ? '[Check: possible joke entry] ' : '') + 'New chat lead from yugrowagency.com', from_name: 'YU/GROW website chat',
       name: A.name.val, email: A.email.val, phone: A.phone.val, website: A.website.val, preferred_contact: en(A.reach.key), interest, details, page: location.pathname,
     };
     try {
@@ -385,7 +401,7 @@ if (form) {
       if (window.track) window.track('form_error', { reason: String(err && err.message || 'error').slice(0, 100), form: 'chat' });
     }
   }
-  function restart() { Object.keys(A).forEach(k => delete A[k]); log.innerHTML = ''; reply.innerHTML = ''; busy = false; next('start'); }
+  function restart() { Object.keys(A).forEach(k => delete A[k]); log.innerHTML = ''; reply.innerHTML = ''; busy = false; strikes = 0; next('start'); }
 
   let lastFocus = null;
   function open(goal) {
