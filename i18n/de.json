@@ -507,7 +507,7 @@
  "chat.w3": "Ich informiere mich nur",
  "chat.q5": "Verstanden. Wie heißen Sie?",
  "chat.q6": "Schön, Sie kennenzulernen, {name}. Unter welcher E-Mail erreichen wir Sie am besten?",
- "chat.q7": "Zum Schluss: die Website Ihres Unternehmens? Auch das können Sie überspringen.",
+ "chat.q7": "Zum Schluss: Ihr Firmenname oder Ihre Website?",
  "chat.skip": "Überspringen",
  "chat.bademail": "Diese E-Mail sieht nicht richtig aus. Können Sie sie prüfen?",
  "chat.q8": "Das war alles. Sollen wir es an unser Team senden?",
@@ -519,8 +519,13 @@
  "chat.done": "Gesendet. Danke, {name}! Wir melden uns innerhalb eines Werktags per E-Mail, um Ihre kostenlose 30-minütige Beratung zu vereinbaren. Schauen Sie sicherheitshalber auch im Spam nach.",
  "chat.fail": "Das konnten wir nicht automatisch senden.",
  "pv.s2b": "Wenn Sie das Kontaktformular oder den Chat senden, erhalten wir Ihren Namen, Ihre E-Mail-Adresse, Telefonnummer und Firmenwebsite, sofern Sie diese angeben, wobei Sie Hilfe möchten, Teamgröße und gewünschten Start, falls Sie diese Fragen beantworten, Ihre Sprache und die Seite, von der Sie gesendet haben. Wenn Sie uns eine E-Mail schreiben, erhalten wir Ihre Nachricht und Ihre E-Mail-Adresse. Weitere Daten fragen wir nicht ab.",
- "chat.qphone": "Danke. Und eine Telefonnummer, falls ein kurzer Anruf einfacher ist? Das können Sie überspringen.",
+ "chat.qphone": "Danke. Und Ihre Telefonnummer?",
  "chat.badphone": "Diese Nummer sieht nicht richtig aus. Können Sie sie prüfen?",
  "chat.other": "Etwas anderes",
- "chat.qother": "Können Sie uns etwas mehr erzählen? Ein, zwei Sätze reichen."
+ "chat.qother": "Können Sie uns etwas mehr erzählen? Ein, zwei Sätze reichen.",
+ "chat.qreach": "Wie sollen wir Sie am liebsten erreichen?",
+ "chat.r1": "E-Mail",
+ "chat.r2": "Anruf",
+ "chat.r3": "SMS",
+ "chat.r4": "WhatsApp"
 }

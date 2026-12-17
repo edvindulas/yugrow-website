@@ -316,7 +316,7 @@ if (form) {
       const v = inp.value.trim();
       if (!v && !opts.skip) return inp.focus();
       if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
-      if (type === 'tel' && v && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
+      if (type === 'tel' && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
       A[id] = { val: v }; bubble(esc(v || tr('chat.skip')), 'me'); reply.innerHTML = ''; next(opts.then || id);
     });
     const sk = f.querySelector('.chat-skip');
@@ -338,8 +338,9 @@ if (form) {
       size: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
       when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name' })),
       name: () => say(['chat.q6'], { name: A.name.val }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
-      email: () => say(['chat.qphone']).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone', skip: true })),
-      phone: () => say(['chat.q7']).then(() => ask('website', 'url', { ac: 'url', label: 'form.website', skip: true })),
+      email: () => say(['chat.qphone']).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone' })),
+      phone: () => say(['chat.qreach']).then(() => choose('reach', [['email', 'chat.r1'], ['call', 'chat.r2'], ['text', 'chat.r3'], ['wa', 'chat.r4']])),
+      reach: () => say(['chat.q7']).then(() => ask('website', 'text', { ac: 'organization', label: 'form.website' })),
       website: () => say(['chat.q8']).then(confirm),
     };
     (steps[after] || (() => {}))();
@@ -361,11 +362,12 @@ if (form) {
       'Focus: ' + en(A.focus.key) + (A.focusMore ? ' (' + A.focusMore.val + ')' : ''),
       'Team size: ' + en(A.size.key),
       'Timing: ' + en(A.when.key),
+      'Preferred contact: ' + en(A.reach.key),
       'Language: ' + (document.documentElement.lang || 'en'),
     ].join('\n');
     const body = {
       access_key: ACCESS_KEY, subject: 'New chat lead from yugrowagency.com', from_name: 'YU/GROW website chat',
-      name: A.name.val, email: A.email.val, phone: (A.phone && A.phone.val) || '', website: A.website.val || '', interest, details, page: location.pathname,
+      name: A.name.val, email: A.email.val, phone: A.phone.val, website: A.website.val, preferred_contact: en(A.reach.key), interest, details, page: location.pathname,
     };
     try {
       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);

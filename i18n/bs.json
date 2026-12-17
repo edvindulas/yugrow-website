@@ -507,7 +507,7 @@
  "chat.w3": "Samo istražujem",
  "chat.q5": "Razumijem. Kako se zovete?",
  "chat.q6": "Drago mi je, {name}. Na koji email vas najbolje možemo kontaktirati?",
- "chat.q7": "I za kraj: web stranica vaše firme? I ovo možete preskočiti.",
+ "chat.q7": "I za kraj: naziv vaše firme ili web stranica?",
  "chat.skip": "Preskoči",
  "chat.bademail": "Taj email ne izgleda ispravno. Možete li provjeriti?",
  "chat.q8": "To je sve. Da pošaljemo našem timu?",
@@ -519,8 +519,13 @@
  "chat.done": "Poslano. Hvala, {name}! Javićemo vam se emailom u roku od jednog radnog dana da zakažemo besplatne konsultacije od 30 minuta. Za svaki slučaj provjerite i spam.",
  "chat.fail": "Nismo uspjeli automatski poslati.",
  "pv.s2b": "Kada pošaljete kontakt formu ili chat, dobijamo vaše ime, email, broj telefona i web stranicu firme ako ih navedete, u čemu vam treba pomoć, veličinu tima i željeni početak ako odgovorite na ta pitanja, vaš jezik te stranicu s koje ste poslali. Kada nam pišete email, dobijamo vašu poruku i email adresu. Ništa drugo ne tražimo.",
- "chat.qphone": "Hvala. I broj telefona, ako je kratak poziv lakši? Ovo možete preskočiti.",
+ "chat.qphone": "Hvala. A vaš broj telefona?",
  "chat.badphone": "Taj broj ne izgleda ispravno. Možete li provjeriti?",
  "chat.other": "Nešto drugo",
- "chat.qother": "Možete li nam reći malo više? Rečenica ili dvije su sasvim dovoljne."
+ "chat.qother": "Možete li nam reći malo više? Rečenica ili dvije su sasvim dovoljne.",
+ "chat.qreach": "Kako želite da vas kontaktiramo?",
+ "chat.r1": "Email",
+ "chat.r2": "Telefonski poziv",
+ "chat.r3": "SMS poruka",
+ "chat.r4": "WhatsApp"
 }
