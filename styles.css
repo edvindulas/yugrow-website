@@ -935,3 +935,7 @@ a.pillar h3 { font-size: var(--text-md); font-weight: 700; letter-spacing: 0; }
 }
 .chat-opts.chat-final .btn { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 .chat-opts.chat-final .btn:hover { background: var(--color-accent-hover); }
+.chat-inline { align-self: stretch; margin-top: var(--space-2xs); animation: rise .3s var(--ease-out) both; }
+.chat-inline .chat-legal { margin-top: var(--space-xs); }
+.chat-reply { padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom)); }
+.chat-log { padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom)); }

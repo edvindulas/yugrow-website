@@ -288,19 +288,19 @@ if (form) {
   }
   function choose(id, opts) {
     reply.innerHTML = '';
-    const wrap = document.createElement('div'); wrap.className = 'chat-opts';
+    // Answer buttons sit right under the question, inside the conversation
+    const wrap = document.createElement('div'); wrap.className = 'chat-opts chat-inline';
     opts.forEach(([val, key]) => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = tr(key);
       b.addEventListener('click', () => {
-        A[id] = { val, key }; bubble(esc(tr(key)), 'me'); reply.innerHTML = '';
+        A[id] = { val, key }; wrap.remove(); bubble(esc(tr(key)), 'me'); reply.innerHTML = '';
         // "Other" and "Not sure yet" always ask the visitor to say more
         if (val === 'other' || val === 'unsure') say(['chat.qother']).then(() => ask(id + 'More', 'text', { label: 'chat.ph', then: id }));
         else next(id);
       });
       wrap.appendChild(b);
     });
-    reply.appendChild(wrap);
-    const first = wrap.querySelector('button'); if (first) first.focus({ preventScroll: true });
+    log.appendChild(wrap); scroll();
   }
   function ask(id, type, opts) {
     reply.innerHTML = '';
@@ -343,13 +343,15 @@ if (form) {
     (steps[after] || (() => {}))();
   }
   function confirm() {
-    reply.innerHTML = '<div class="chat-opts chat-final"><button type="button" class="btn btn-orange">' + esc(tr('chat.send')) + '</button><button type="button" class="chat-ghost">' + esc(tr('chat.restart')) + '</button></div><p class="chat-legal">' + tr('chat.privacy') + '</p>';
-    const [send, again] = reply.querySelectorAll('button');
+    reply.innerHTML = '';
+    const box = document.createElement('div'); box.className = 'chat-inline';
+    box.innerHTML = '<div class="chat-opts chat-final"><button type="button" class="btn btn-orange">' + esc(tr('chat.send')) + '</button><button type="button" class="chat-ghost">' + esc(tr('chat.restart')) + '</button></div><p class="chat-legal">' + tr('chat.privacy') + '</p>';
+    log.appendChild(box); scroll();
+    const [send, again] = box.querySelectorAll('button');
     again.addEventListener('click', restart);
-    send.addEventListener('click', () => submit(send));
-    send.focus({ preventScroll: true });
+    send.addEventListener('click', () => submit(send, box));
   }
-  async function submit(btn) {
+  async function submit(btn, box) {
     if (busy) return; busy = true; btn.disabled = true; btn.textContent = tr('chat.sending');
     const interest = en(A.goal.key);
     const details = [
@@ -369,13 +371,13 @@ if (form) {
       clearTimeout(tm);
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success !== true) throw new Error(data.message || 'HTTP ' + res.status);
-      reply.innerHTML = '';
+      box.remove();
       say(['chat.done'], { name: A.name.val });
       if (window.track) window.track('generate_lead', { form: 'chat', interest, form_page: page });
     } catch (err) {
       busy = false;
       const mail = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent('Name: ' + A.name.val + '\nEmail: ' + A.email.val + '\nPhone: ' + ((A.phone && A.phone.val) || '') + '\nWebsite: ' + (A.website.val || '') + '\n' + details);
-      reply.innerHTML = '<p class="chat-legal">' + esc(tr('chat.fail')) + ' <a href="' + mail + '">' + esc(tr('js.mailto')) + '</a></p>';
+      box.innerHTML = '<p class="chat-legal">' + esc(tr('chat.fail')) + ' <a href="' + mail + '">' + esc(tr('js.mailto')) + '</a></p>';
       if (window.track) window.track('form_error', { reason: String(err && err.message || 'error').slice(0, 100), form: 'chat' });
     }
   }
@@ -389,7 +391,7 @@ if (form) {
       started = true;
       if (goal) { say(['chat.hi']).then(() => { A.goal = { val: goal, key: 'chat.o.' + goal }; bubble(esc(tr(A.goal.key)), 'me'); next('goal'); }); }
       else next('start');
-    } else { const f = reply.querySelector('button, input'); if (f) f.focus({ preventScroll: true }); }
+    } else { const f = reply.querySelector('input'); if (f) f.focus({ preventScroll: true }); }
     if (window.track) window.track('chat_open', { form_page: page });
   }
   function close() { panel.hidden = true; fab.hidden = false; document.body.classList.remove('chat-open'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
