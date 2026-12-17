@@ -378,5 +378,8 @@
  "meta.business-development.title": "Poslovni razvoj i prodajna analitika | YU/GROW",
  "meta.business-development.desc": "Istraživanje potencijalnih kupaca, kvalifikacija upita, kontaktiranje, zakazivanje sastanaka i zastupanje u prodaji, u tri nivoa izvještaja s cijenom nakon konsultacija.",
  "meta.financial-advisory.title": "Finansijsko savjetovanje i poslovna analitika | YU/GROW",
- "meta.financial-advisory.desc": "Budžeti, prognoze, cijene, modeli novčanog toka, analiza povrata ulaganja i paneli za upravu, da sljedeći korak planirate brojkama."
+ "meta.financial-advisory.desc": "Budžeti, prognoze, cijene, modeli novčanog toka, analiza povrata ulaganja i paneli za upravu, da sljedeći korak planirate brojkama.",
+ "nav.p1": "Marketing",
+ "nav.p2": "Poslovni razvoj",
+ "nav.p3": "Finansijsko savjetovanje"
 }

@@ -378,5 +378,8 @@
  "meta.business-development.title": "Geschäftsentwicklung und Vertriebsanalyse | YU/GROW",
  "meta.business-development.desc": "Interessentenrecherche, Lead-Qualifizierung, Ansprache, Terminvereinbarung und Vertriebsvertretung, in drei Berichtsstufen mit Preis nach einem Beratungsgespräch.",
  "meta.financial-advisory.title": "Finanzberatung und Business Analytics | YU/GROW",
- "meta.financial-advisory.desc": "Budgets, Prognosen, Preise, Cashflow-Modelle, ROI-Analysen und Management-Dashboards, damit Sie den nächsten Schritt mit Zahlen planen."
+ "meta.financial-advisory.desc": "Budgets, Prognosen, Preise, Cashflow-Modelle, ROI-Analysen und Management-Dashboards, damit Sie den nächsten Schritt mit Zahlen planen.",
+ "nav.p1": "Marketing",
+ "nav.p2": "Geschäftsentwicklung",
+ "nav.p3": "Finanzberatung"
 }

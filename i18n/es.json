@@ -378,5 +378,8 @@
  "meta.business-development.title": "Desarrollo de negocio e inteligencia comercial | YU/GROW",
  "meta.business-development.desc": "Investigación de prospectos, cualificación de leads, contacto, agenda de reuniones y representación comercial, en tres niveles de informe con precio tras una consulta.",
  "meta.financial-advisory.title": "Asesoría financiera y analítica de negocio | YU/GROW",
- "meta.financial-advisory.desc": "Presupuestos, previsiones, precios, modelos de flujo de caja, análisis de ROI y paneles de dirección, para planificar el siguiente paso con números."
+ "meta.financial-advisory.desc": "Presupuestos, previsiones, precios, modelos de flujo de caja, análisis de ROI y paneles de dirección, para planificar el siguiente paso con números.",
+ "nav.p1": "Marketing",
+ "nav.p2": "Desarrollo de negocio",
+ "nav.p3": "Asesoría financiera"
 }

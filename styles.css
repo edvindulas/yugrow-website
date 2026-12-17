@@ -755,3 +755,22 @@ section.pillar-3 .rows-head { border-top-color: var(--color-accent); }
   .flow-step:not(:last-child)::before { top: auto; bottom: calc(-1 * var(--space-xl) + 2px); right: auto; left: 27px; border: 6px solid transparent; border-top: 8px solid var(--pc); border-bottom: 0; }
   .flow-step:nth-child(2)::after, .flow-step:nth-child(2)::before { display: block; }
 }
+
+/* Services menu: the three pillar pages under Services */
+.nav-group { position: relative; display: flex; align-items: center; }
+.nav-group > a::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-3px) rotate(45deg); }
+.nav-sub { position: absolute; top: 100%; left: -16px; z-index: 30; min-width: 240px; display: grid; padding: var(--space-xs); margin-top: var(--space-sm); background: var(--color-paper-2); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); box-shadow: 0 16px 40px rgba(0, 0, 0, .35); visibility: hidden; opacity: 0; transition: opacity var(--dur-short) var(--ease-out), visibility var(--dur-short); }
+.nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--space-sm) - 2px); height: calc(var(--space-sm) + 2px); }
+.nav-group:hover .nav-sub, .nav-group:focus-within .nav-sub { visibility: visible; opacity: 1; }
+.nav .nav-sub a:not(.btn) { padding: 10px 12px; border-radius: var(--radius-control); white-space: nowrap; }
+.nav .nav-sub a:not(.btn):hover { background: var(--color-rule); }
+.nav .nav-sub a.active:not(.btn) { text-decoration: none; color: var(--color-ink); box-shadow: inset 2px 0 0 var(--color-accent); }
+@media (max-width: 1100px) {
+  .nav-group { display: grid; align-items: stretch; }
+  .nav-group > a::after { display: none; }
+  .nav-sub { position: static; visibility: visible; opacity: 1; min-width: 0; margin: 0; padding: 0 0 0 var(--space-md); background: none; border: 0; box-shadow: none; }
+  .nav-sub::before { display: none; }
+  .nav .nav-sub a:not(.btn) { padding: 12px 0; border-radius: 0; font-size: 1rem; color: var(--color-muted); }
+  .nav .nav-sub a:not(.btn):hover { background: none; }
+}
+@media (max-width: 1100px) { .nav { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; } .nav .nav-sub a.active:not(.btn) { box-shadow: none; color: var(--color-accent-text); } }

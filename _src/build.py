@@ -55,8 +55,9 @@ for page_file in sorted((SRC / 'pages').glob('*.html')):
     out = layout
     header = partials['header']
     # highlight the current page in the menu
-    nav = meta.get("nav", meta["page"])
-    header = header.replace(f'data-nav="{nav}"', f'data-nav="{nav}" class="active" aria-current="page"')
+    for nav in {meta["page"], meta.get("nav", meta["page"])}:
+        cur = 'page' if nav == meta["page"] else 'true'
+        header = header.replace(f'data-nav="{nav}"', f'data-nav="{nav}" class="active" aria-current="{cur}"')
     header = header.replace('class="active" aria-current="page" class="btn', 'aria-current="page" class="btn')
     out = out.replace('{{> header}}', header)
     out = include(out)
