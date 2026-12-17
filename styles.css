@@ -774,3 +774,10 @@ section.pillar-3 .rows-head { border-top-color: var(--color-accent); }
   .nav .nav-sub a:not(.btn):hover { background: none; }
 }
 @media (max-width: 1100px) { .nav { max-height: calc(100dvh - var(--header-h)); overflow-y: auto; } .nav .nav-sub a.active:not(.btn) { box-shadow: none; color: var(--color-accent-text); } }
+
+/* When the menu opens, the rest of the page fades dark */
+body::after { content: ""; position: fixed; inset: 0; z-index: 40; background: rgba(2, 5, 12, .72); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-long) var(--ease-out), visibility var(--dur-long); }
+[data-theme="light"] body::after { background: rgba(5, 11, 26, .45); }
+body:has(.nav.open)::after { opacity: 1; visibility: visible; pointer-events: auto; }
+@media (min-width: 1101px) { body:has(.nav-group:hover, .nav-group:focus-within)::after { opacity: 1; visibility: visible; } }
+@media (prefers-reduced-motion: reduce) { body::after { transition: none; } }

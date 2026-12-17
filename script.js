@@ -18,6 +18,10 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   nav.classList.remove('open');
   toggle.setAttribute('aria-expanded', 'false');
 }));
+// Tapping the darkened page or pressing Escape closes the menu
+function closeMenu() { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('.site-header')) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); toggle.focus(); } });
 
 // Light / dark mode (choice remembered; dark is the default)
 const themeBtn = document.getElementById('themeBtn');
