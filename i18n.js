@@ -9,7 +9,61 @@
   "js.mailto": "Send it by email instead",
   "js.sending": "Sending…",
   "js.thanks": "Thanks! We will be in touch within one business day.",
-  "js.error": "Something went wrong. Please email hello@yugrowagency.com."
+  "js.error": "Something went wrong. Please email hello@yugrowagency.com.",
+  "chat.open": "Chat with us",
+  "chat.name": "YU/GROW",
+  "chat.sub": "A few quick questions, then we take it from here",
+  "chat.close": "Close chat",
+  "chat.restart": "Start over",
+  "chat.hi": "Hi! Let's find the right place to start.",
+  "chat.q1": "What would you like to grow?",
+  "chat.o.mk": "More customers",
+  "chat.o.bd": "New clients and deals",
+  "chat.o.fa": "Clearer numbers",
+  "chat.o.all": "All three",
+  "chat.o.unsure": "Not sure yet",
+  "chat.q2mk": "What matters most right now?",
+  "chat.mk1": "More leads",
+  "chat.mk2": "Brand awareness",
+  "chat.mk3": "Paid ads",
+  "chat.mk4": "CRM and tracking",
+  "chat.q2bd": "Who do you sell to?",
+  "chat.bd1": "Other businesses",
+  "chat.bd2": "Retailers and distributors",
+  "chat.bd3": "Consumers",
+  "chat.bd4": "A new market",
+  "chat.q2fa": "What do you need help with?",
+  "chat.fa1": "Budget and forecast",
+  "chat.fa2": "Pricing and margins",
+  "chat.fa3": "Cash flow",
+  "chat.fa4": "An investment decision",
+  "chat.q2gen": "Which best describes your business?",
+  "chat.g1": "Just starting",
+  "chat.g2": "Growing fast",
+  "chat.g3": "Established",
+  "chat.g4": "Entering a new market",
+  "chat.q3": "How big is your team?",
+  "chat.s1": "1 to 10",
+  "chat.s2": "11 to 50",
+  "chat.s3": "51 to 200",
+  "chat.s4": "More than 200",
+  "chat.q4": "When would you like to start?",
+  "chat.w1": "As soon as possible",
+  "chat.w2": "In the next 3 months",
+  "chat.w3": "Just exploring",
+  "chat.q5": "Got it. What's your name?",
+  "chat.q6": "Nice to meet you, {name}. What's the best email to reach you?",
+  "chat.q7": "And your company website? You can skip this.",
+  "chat.skip": "Skip",
+  "chat.bademail": "That email doesn't look right. Could you check it?",
+  "chat.q8": "That's everything. Ready to send it to our team?",
+  "chat.send": "Send",
+  "chat.privacy": "We use your details only to reply to you. <a href=\"/privacy/\">Privacy policy</a>",
+  "chat.ph": "Type here",
+  "chat.go": "Send message",
+  "chat.sending": "Sending…",
+  "chat.done": "Sent. Thanks, {name}! We'll email you within one business day to book your free 30-minute consultation. Check spam just in case.",
+  "chat.fail": "We couldn't send that automatically."
  }
 };
   const LANGS = ["en", "bs", "de", "es"];
@@ -91,6 +145,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
   window.t = t;
+  window.tEn = key => T.en[key] || key;
   apply('en');
   const first = initialLang();
   if (first !== 'en') setLang(first);

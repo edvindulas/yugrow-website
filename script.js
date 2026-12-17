@@ -245,3 +245,152 @@ if (form) {
     box.addEventListener('focusin', stop, { once: true });
   }
 })();
+
+// ===== Chat-style enquiry: a scripted conversation (no AI) that sends the same lead email as the form =====
+(() => {
+  const ACCESS_KEY = '5cf7ef0c-5605-467c-b3c2-c99f3d4089e8';
+  const tr = k => (window.t ? window.t(k) : k);
+  const en = k => (window.tEn ? window.tEn(k) : k);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 'chat-fab'; fab.setAttribute('aria-haspopup', 'dialog');
+  fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="chat.open">' + tr('chat.open') + '</span>';
+  const panel = document.createElement('section');
+  panel.className = 'chat'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-labelledby', 'chatName');
+  panel.innerHTML =
+    '<header class="chat-top"><span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 198 264"><path d="M136 0H198L131 130H69Z" fill="#1a6dff"/><path d="M64 140H126L62 264H0Z" fill="#ff6a45"/></svg></span>' +
+    '<div><strong id="chatName" data-i18n="chat.name">YU/GROW</strong><small data-i18n="chat.sub">' + tr('chat.sub') + '</small></div>' +
+    '<button type="button" class="chat-x" aria-label="' + esc(tr('chat.close')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>' +
+    '<div class="chat-log" aria-live="polite"></div><div class="chat-reply"></div>';
+  document.body.append(fab, panel);
+  const log = panel.querySelector('.chat-log'), reply = panel.querySelector('.chat-reply');
+
+  const A = {}; // answers: key -> { key, text }
+  let started = false, busy = false;
+
+  const scroll = () => { log.scrollTop = log.scrollHeight; };
+  function bubble(html, who) {
+    const b = document.createElement('div');
+    b.className = 'chat-msg ' + (who || 'bot');
+    b.innerHTML = html; log.appendChild(b); scroll(); return b;
+  }
+  function say(keys, vars) {
+    return keys.reduce((p, k) => p.then(() => new Promise(res => {
+      const dots = bubble('<span class="chat-dots"><i></i><i></i><i></i></span>');
+      setTimeout(() => {
+        let txt = tr(k); Object.entries(vars || {}).forEach(([a, b]) => { txt = txt.replace('{' + a + '}', esc(b)); });
+        dots.innerHTML = txt; scroll(); res();
+      }, reduce ? 0 : 650);
+    })), Promise.resolve());
+  }
+  function choose(id, opts) {
+    reply.innerHTML = '';
+    const wrap = document.createElement('div'); wrap.className = 'chat-opts';
+    opts.forEach(([val, key]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = tr(key);
+      b.addEventListener('click', () => { A[id] = { val, key }; bubble(esc(tr(key)), 'me'); reply.innerHTML = ''; next(id); });
+      wrap.appendChild(b);
+    });
+    reply.appendChild(wrap);
+    const first = wrap.querySelector('button'); if (first) first.focus({ preventScroll: true });
+  }
+  function ask(id, type, opts) {
+    reply.innerHTML = '';
+    const f = document.createElement('form'); f.className = 'chat-input'; f.noValidate = true;
+    f.innerHTML = '<input type="' + type + '" autocomplete="' + (opts.ac || 'off') + '" placeholder="' + esc(tr('chat.ph')) + '" aria-label="' + esc(tr(opts.label)) + '">' +
+      (opts.skip ? '<button type="button" class="chat-skip">' + esc(tr('chat.skip')) + '</button>' : '') +
+      '<button type="submit" class="chat-send" aria-label="' + esc(tr('chat.go')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>';
+    const inp = f.querySelector('input');
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = inp.value.trim();
+      if (!v && !opts.skip) return inp.focus();
+      if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
+      A[id] = { val: v }; bubble(esc(v || tr('chat.skip')), 'me'); reply.innerHTML = ''; next(id);
+    });
+    const sk = f.querySelector('.chat-skip');
+    if (sk) sk.addEventListener('click', () => { A[id] = { val: '' }; bubble(esc(tr('chat.skip')), 'me'); reply.innerHTML = ''; next(id); });
+    reply.appendChild(f); inp.focus({ preventScroll: true });
+  }
+
+  const FOCUS = {
+    mk: ['chat.q2mk', [['l', 'chat.mk1'], ['b', 'chat.mk2'], ['a', 'chat.mk3'], ['c', 'chat.mk4']]],
+    bd: ['chat.q2bd', [['b', 'chat.bd1'], ['r', 'chat.bd2'], ['c', 'chat.bd3'], ['n', 'chat.bd4']]],
+    fa: ['chat.q2fa', [['b', 'chat.fa1'], ['p', 'chat.fa2'], ['c', 'chat.fa3'], ['i', 'chat.fa4']]],
+    gen: ['chat.q2gen', [['s', 'chat.g1'], ['g', 'chat.g2'], ['e', 'chat.g3'], ['n', 'chat.g4']]],
+  };
+  function next(after) {
+    const steps = {
+      start: () => say(['chat.hi', 'chat.q1']).then(() => choose('goal', [['mk', 'chat.o.mk'], ['bd', 'chat.o.bd'], ['fa', 'chat.o.fa'], ['all', 'chat.o.all'], ['unsure', 'chat.o.unsure']])),
+      goal: () => { const f = FOCUS[A.goal.val] || FOCUS.gen; say([f[0]]).then(() => choose('focus', f[1])); },
+      focus: () => say(['chat.q3']).then(() => choose('size', [['1', 'chat.s1'], ['2', 'chat.s2'], ['3', 'chat.s3'], ['4', 'chat.s4']])),
+      size: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
+      when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name' })),
+      name: () => say(['chat.q6'], { name: A.name.val }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
+      email: () => say(['chat.q7']).then(() => ask('website', 'url', { ac: 'url', label: 'form.website', skip: true })),
+      website: () => say(['chat.q8']).then(confirm),
+    };
+    (steps[after] || (() => {}))();
+  }
+  function confirm() {
+    reply.innerHTML = '<div class="chat-opts chat-final"><button type="button" class="btn btn-orange">' + esc(tr('chat.send')) + '</button><button type="button" class="chat-ghost">' + esc(tr('chat.restart')) + '</button></div><p class="chat-legal">' + tr('chat.privacy') + '</p>';
+    const [send, again] = reply.querySelectorAll('button');
+    again.addEventListener('click', restart);
+    send.addEventListener('click', () => submit(send));
+    send.focus({ preventScroll: true });
+  }
+  async function submit(btn) {
+    if (busy) return; busy = true; btn.disabled = true; btn.textContent = tr('chat.sending');
+    const interest = en(A.goal.key);
+    const details = [
+      'Wants to grow: ' + interest,
+      'Focus: ' + en(A.focus.key),
+      'Team size: ' + en(A.size.key),
+      'Timing: ' + en(A.when.key),
+      'Language: ' + (document.documentElement.lang || 'en'),
+    ].join('\n');
+    const body = {
+      access_key: ACCESS_KEY, subject: 'New chat lead from yugrowagency.com', from_name: 'YU/GROW website chat',
+      name: A.name.val, email: A.email.val, website: A.website.val || '', interest, details, page: location.pathname,
+    };
+    try {
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+      clearTimeout(tm);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success !== true) throw new Error(data.message || 'HTTP ' + res.status);
+      reply.innerHTML = '';
+      say(['chat.done'], { name: A.name.val });
+      if (window.track) window.track('generate_lead', { form: 'chat', interest, form_page: page });
+    } catch (err) {
+      busy = false;
+      const mail = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent('Name: ' + A.name.val + '\nEmail: ' + A.email.val + '\nWebsite: ' + (A.website.val || '') + '\n' + details);
+      reply.innerHTML = '<p class="chat-legal">' + esc(tr('chat.fail')) + ' <a href="' + mail + '">' + esc(tr('js.mailto')) + '</a></p>';
+      if (window.track) window.track('form_error', { reason: String(err && err.message || 'error').slice(0, 100), form: 'chat' });
+    }
+  }
+  function restart() { Object.keys(A).forEach(k => delete A[k]); log.innerHTML = ''; reply.innerHTML = ''; busy = false; next('start'); }
+
+  let lastFocus = null;
+  function open(goal) {
+    lastFocus = document.activeElement;
+    panel.hidden = false; fab.hidden = true; document.body.classList.add('chat-open');
+    if (!started) {
+      started = true;
+      if (goal) { say(['chat.hi']).then(() => { A.goal = { val: goal, key: 'chat.o.' + goal }; bubble(esc(tr(A.goal.key)), 'me'); next('goal'); }); }
+      else next('start');
+    } else { const f = reply.querySelector('button, input'); if (f) f.focus({ preventScroll: true }); }
+    if (window.track) window.track('chat_open', { form_page: page });
+  }
+  function close() { panel.hidden = true; fab.hidden = false; document.body.classList.remove('chat-open'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  fab.addEventListener('click', () => open());
+  panel.querySelector('.chat-x').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
+
+  // Booking buttons open the chat; the full form stays on the contact page as a fallback
+  document.querySelectorAll('a[href="/contact/"], a[href="#contact"]').forEach(a => {
+    if (page === 'contact' || page === 'thank-you') return;
+    a.addEventListener('click', e => { e.preventDefault(); if (typeof closeMenu === 'function') closeMenu(); open(a.dataset.i18n === 'pk.cta' ? 'all' : undefined); });
+  });
+})();
