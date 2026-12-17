@@ -532,5 +532,8 @@
  "chat.real": "Hmm, das sieht nicht ganz richtig aus. Können Sie es prüfen?",
  "chat.pick": "Tippen Sie auf eine der Optionen oben oder schreiben Sie Ihre Antwort in eigenen Worten.",
  "chat.noted": "Verstanden, ich habe das zu Ihrer Nachricht hinzugefügt.",
- "chat.after": "Danke! Ihre Angaben sind schon bei unserem Team. Für alles Weitere schreiben Sie an hello@yugrowagency.com."
+ "chat.after": "Danke! Ihre Angaben sind schon bei unserem Team. Für alles Weitere schreiben Sie an hello@yugrowagency.com.",
+ "chat.gotemail": "Danke, Ihre E-Mail ist gespeichert. Und wie heißen Sie?",
+ "chat.badname": "Ihr Name genügt, zum Beispiel Anna Weber.",
+ "chat.q6b": "Schön, Sie kennenzulernen, {name}. Und Ihre Telefonnummer?"
 }

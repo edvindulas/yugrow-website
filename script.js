@@ -379,8 +379,12 @@ if (form) {
       return pick(id, other[0], other[1], wrap, v);
     }
     const { id, type, opts } = pending;
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    // An email typed where we asked for a name: keep it, and still ask for the name
+    if (id === 'name' && isEmail) { A.email = { val: v }; say(['chat.gotemail']); return inp.focus(); }
+    if (id === 'name' && junk(v, 'name')) { strikes += junk(v, '') ? 1 : 0; say(['chat.badname']); return inp.focus(); }
     if (opts.check && junk(v, opts.check)) { strikes++; say([opts.check === 'more' ? 'chat.vague' : 'chat.real']); return inp.focus(); }
-    if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
+    if (type === 'email' && !isEmail) { say(['chat.bademail']); return inp.focus(); }
     if (type === 'tel' && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
     A[id] = { val: v }; pending = null; setBar('text');
     next(opts.then || id);
@@ -398,7 +402,8 @@ if (form) {
       goal: () => { const f = FOCUS[A.goal.val] || FOCUS.gen; say([f[0]]).then(() => choose('focus', f[1])); },
       focus: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
       when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name', check: 'name' })),
-      name: () => say(['chat.q6'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
+      name: () => A.email ? say(['chat.q6b'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone' }))
+        : say(['chat.q6'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
       email: () => say(['chat.qphone']).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone' })),
       phone: () => say(['chat.qreach']).then(() => choose('reach', [['email', 'chat.r1'], ['call', 'chat.r2'], ['text', 'chat.r3'], ['wa', 'chat.r4']])),
       reach: () => say(['chat.q7']).then(() => ask('website', 'text', { ac: 'organization', label: 'form.website', check: 'company' })),

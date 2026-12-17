@@ -532,5 +532,8 @@
  "chat.real": "Hmm, to ne izgleda baš ispravno. Možete li provjeriti?",
  "chat.pick": "Dodirnite jednu od ponuđenih opcija ili napišite odgovor svojim riječima.",
  "chat.noted": "Razumijem, dodao sam to vašoj poruci.",
- "chat.after": "Hvala! Vaši podaci su već kod našeg tima. Za sve ostalo pišite na hello@yugrowagency.com."
+ "chat.after": "Hvala! Vaši podaci su već kod našeg tima. Za sve ostalo pišite na hello@yugrowagency.com.",
+ "chat.gotemail": "Hvala, sačuvali smo vaš email. A kako se zovete?",
+ "chat.badname": "Dovoljno je samo vaše ime, na primjer Ana Kovač.",
+ "chat.q6b": "Drago mi je, {name}. A vaš broj telefona?"
 }
