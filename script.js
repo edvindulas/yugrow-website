@@ -278,10 +278,12 @@ if (form) {
   function say(keys, vars) {
     return keys.reduce((p, k) => p.then(() => new Promise(res => {
       const dots = bubble('<span class="chat-dots"><i></i><i></i><i></i></span>');
+      // Type for a moment that grows with the message, like a person would
+      const wait = Math.min(2400, 900 + tr(k).length * 22);
       setTimeout(() => {
         let txt = tr(k); Object.entries(vars || {}).forEach(([a, b]) => { txt = txt.replace('{' + a + '}', esc(b)); });
-        dots.innerHTML = txt; scroll(); res();
-      }, reduce ? 0 : 650);
+        dots.innerHTML = txt; scroll(); setTimeout(res, 350);
+      }, wait);
     })), Promise.resolve());
   }
   function choose(id, opts) {
@@ -307,6 +309,7 @@ if (form) {
       const v = inp.value.trim();
       if (!v && !opts.skip) return inp.focus();
       if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
+      if (type === 'tel' && v && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
       A[id] = { val: v }; bubble(esc(v || tr('chat.skip')), 'me'); reply.innerHTML = ''; next(id);
     });
     const sk = f.querySelector('.chat-skip');
@@ -328,7 +331,8 @@ if (form) {
       size: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
       when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name' })),
       name: () => say(['chat.q6'], { name: A.name.val }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
-      email: () => say(['chat.q7']).then(() => ask('website', 'url', { ac: 'url', label: 'form.website', skip: true })),
+      email: () => say(['chat.qphone']).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone', skip: true })),
+      phone: () => say(['chat.q7']).then(() => ask('website', 'url', { ac: 'url', label: 'form.website', skip: true })),
       website: () => say(['chat.q8']).then(confirm),
     };
     (steps[after] || (() => {}))();
@@ -352,7 +356,7 @@ if (form) {
     ].join('\n');
     const body = {
       access_key: ACCESS_KEY, subject: 'New chat lead from yugrowagency.com', from_name: 'YU/GROW website chat',
-      name: A.name.val, email: A.email.val, website: A.website.val || '', interest, details, page: location.pathname,
+      name: A.name.val, email: A.email.val, phone: (A.phone && A.phone.val) || '', website: A.website.val || '', interest, details, page: location.pathname,
     };
     try {
       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
@@ -365,7 +369,7 @@ if (form) {
       if (window.track) window.track('generate_lead', { form: 'chat', interest, form_page: page });
     } catch (err) {
       busy = false;
-      const mail = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent('Name: ' + A.name.val + '\nEmail: ' + A.email.val + '\nWebsite: ' + (A.website.val || '') + '\n' + details);
+      const mail = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent('Name: ' + A.name.val + '\nEmail: ' + A.email.val + '\nPhone: ' + ((A.phone && A.phone.val) || '') + '\nWebsite: ' + (A.website.val || '') + '\n' + details);
       reply.innerHTML = '<p class="chat-legal">' + esc(tr('chat.fail')) + ' <a href="' + mail + '">' + esc(tr('js.mailto')) + '</a></p>';
       if (window.track) window.track('form_error', { reason: String(err && err.message || 'error').slice(0, 100), form: 'chat' });
     }
