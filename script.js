@@ -101,7 +101,7 @@ if (heroVideo && !reduce) {
     if (el.matches('[data-count], .case-num')) countUp(el);
   };
 
-  const targets = document.querySelectorAll('.hero-card, .stats, .journey, .browser, .abtest, .cards .card, .quote, .section-head, .case, .steps li, .about-facts li, .platforms');
+  const targets = document.querySelectorAll('.dash, .abtest');
   if (!('IntersectionObserver' in window)) { targets.forEach(play); return; }
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
