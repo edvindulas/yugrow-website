@@ -532,9 +532,5 @@
  "chat.real": "Hmm, to ne izgleda baš ispravno. Možete li provjeriti?",
  "chat.pick": "Dodirnite jednu od ponuđenih opcija ili napišite odgovor svojim riječima.",
  "chat.noted": "Razumijem, dodao sam to vašoj poruci.",
- "chat.after": "Hvala! Vaši podaci su već kod našeg tima. Za sve ostalo pišite na hello@yugrowagency.com.",
- "chat.formalt": "Traje oko 2 minute. Više volite obrazac? <a href=\"/contact/\" data-form-link>Koristite stranicu za kontakt</a>.",
- "chat.online": "Odgovaramo u roku od jednog radnog dana",
- "chat.preview": "Zdravo! Šta želite da raste?",
- "chat.startbtn": "Započnite razgovor"
+ "chat.after": "Hvala! Vaši podaci su već kod našeg tima. Za sve ostalo pišite na hello@yugrowagency.com."
 }

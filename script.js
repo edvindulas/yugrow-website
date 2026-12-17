@@ -466,12 +466,7 @@ if (form) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
 
   // Booking buttons open the chat; the full form stays on the contact page as a fallback
-  // The chat starter card on the home page opens the chat
-  document.querySelectorAll('[data-chat-start]').forEach(b => b.addEventListener('click', () => open()));
-  // Hide the floating button while the starter card is on screen, so the two never overlap
-  const starter = document.querySelector('.chat-start');
-  if (starter && 'IntersectionObserver' in window) new IntersectionObserver(([en]) => fab.classList.toggle('chat-fab-away', en.isIntersecting)).observe(starter);
-  document.querySelectorAll('a[href="/contact/"]:not([data-form-link]), a[href="#contact"]').forEach(a => {
+  document.querySelectorAll('a[href="/contact/"], a[href="#contact"]').forEach(a => {
     if (page === 'contact' || page === 'thank-you') return;
     a.addEventListener('click', e => { e.preventDefault(); if (typeof closeMenu === 'function') closeMenu(); open(a.dataset.i18n === 'pk.cta' ? 'all' : undefined); });
   });
