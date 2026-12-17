@@ -455,5 +455,13 @@
  "goal.1": "Mehr Kunden",
  "goal.2": "Neue Kunden und Abschlüsse",
  "goal.3": "Zahlen, denen Sie trauen",
- "pk.short": "Sie brauchen alle drei? Jede läuft auf ihrer eigenen Spur, mit eigenen Zielen und eigenem Reporting."
+ "pk.short": "Sie brauchen alle drei? Jede läuft auf ihrer eigenen Spur, mit eigenen Zielen und eigenem Reporting.",
+ "start.title": "Der Start dauert 30 Minuten",
+ "start.1t": "Kostenlose Beratung",
+ "start.1d": "30 Minuten, unverbindlich",
+ "start.2t": "Klares Angebot",
+ "start.2d": "Ziele, Umfang und Preis",
+ "start.3t": "Erste Phase",
+ "start.3d": "Ergebnisse vor jedem langfristigen Vertrag",
+ "start.note": "Wir antworten innerhalb eines Werktags."
 }

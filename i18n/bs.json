@@ -455,5 +455,13 @@
  "goal.1": "Više kupaca",
  "goal.2": "Novi klijenti i poslovi",
  "goal.3": "Brojke kojima vjerujete",
- "pk.short": "Trebaju vam sva tri? Svaki ide svojim tokom, sa svojim ciljevima i izvještavanjem."
+ "pk.short": "Trebaju vam sva tri? Svaki ide svojim tokom, sa svojim ciljevima i izvještavanjem.",
+ "start.title": "Početak traje 30 minuta",
+ "start.1t": "Besplatne konsultacije",
+ "start.1d": "30 minuta, bez obaveze",
+ "start.2t": "Jasan prijedlog",
+ "start.2d": "Ciljevi, obim i cijena",
+ "start.3t": "Prva faza",
+ "start.3d": "Rezultati prije bilo kakvog dugoročnog ugovora",
+ "start.note": "Odgovaramo u roku od jednog radnog dana."
 }
