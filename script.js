@@ -197,3 +197,51 @@ if (form) {
     btn.textContent = t('form.submit2');
   });
 }
+
+// Hero scenes: one animated example per pillar. Tabs switch them; they rotate on their own until someone picks one.
+(() => {
+  const box = document.querySelector('.scenes');
+  if (!box) return;
+  const tabs = [...box.querySelectorAll('[role="tab"]')];
+  const fmt = n => n.toLocaleString('en-US');
+  function count(scene) {
+    scene.querySelectorAll('[data-to]').forEach(el => {
+      const to = +el.dataset.to, pre = el.dataset.pre || '', post = el.dataset.post || '';
+      if (reduce) { el.textContent = pre + fmt(to) + post; return; }
+      const start = performance.now(), dur = 1100;
+      const step = now => {
+        const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = pre + fmt(Math.round(to * e)) + post;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  function show(i, focus) {
+    tabs.forEach((t, j) => {
+      const on = j === i, panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      panel.classList.toggle('is-on', on);
+      panel.classList.remove('play');
+      if (on) { void panel.offsetWidth; panel.classList.add('play'); count(panel); }
+    });
+    if (focus) tabs[i].focus();
+  }
+  let cur = 0, timer = null;
+  const stop = () => { clearInterval(timer); timer = null; };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { stop(); cur = i; show(i); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); stop(); cur = (i + d + tabs.length) % tabs.length; show(cur, true);
+    });
+  });
+  show(0);
+  if (!reduce) {
+    timer = setInterval(() => { cur = (cur + 1) % tabs.length; show(cur); }, 6500);
+    box.addEventListener('pointerenter', stop, { once: true });
+    box.addEventListener('focusin', stop, { once: true });
+  }
+})();

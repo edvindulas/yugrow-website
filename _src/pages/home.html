@@ -18,30 +18,56 @@
           </div>
         </div>
 
-        <figure class="trail" aria-labelledby="trailTitle">
-          <figcaption class="trail-head">
-            <span id="trailTitle" data-i18n="j.title2">One customer, from first research to profit</span>
-          </figcaption>
-          <ol class="trail-steps">
-            <li class="is-cool">
-              <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>
-              <div><strong data-i18n="j0.t">Prospect found</strong><small data-i18n="j0.d">Sales intelligence report<br>Decision-maker identified</small></div>
-            </li>
-            <li class="is-cool">
-              <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 9l10 4-4 2-2 4-4-10z"/><path d="M5 5l2 2M5 11h2M11 5v2"/></svg></span>
-              <div><strong data-i18n="j1.t">Ad clicked</strong><small data-i18n="j1.d">Meta<br>Spring campaign<br>Ad B</small></div>
-            </li>
-            <li class="is-won">
-              <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 1.6 2.6 4.5 3.2 4.5 1.6 4.5 3.3-2 3-4.5 3-4.5-1.3-4.5-3"/></svg></span>
-              <div><strong data-i18n="j4.t">Deal won</strong><small data-i18n="j4.d"><span class="reading">$4,800</span>traced to Ad B</small></div>
-            </li>
-            <li class="is-ink">
-              <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-              <div><strong data-i18n="j5.t">Margin checked</strong><small data-i18n="j5.d">42% after ad spend and costs<br>Next budget moved to Ad B</small></div>
-            </li>
-          </ol>
-          <p class="trail-note" data-i18n="show.note">Illustrative example with sample data.</p>
-        </figure>
+          <figure class="scenes" aria-labelledby="scTitle">
+            <figcaption class="scenes-head" id="scTitle" data-i18n="sc.title">Pick a pillar to see what it could look like for you</figcaption>
+            <div class="scene-tabs" role="tablist" aria-labelledby="scTitle">
+              <button type="button" role="tab" class="pillar-1" id="tab-mk" aria-controls="sc-mk" aria-selected="true" data-i18n="nav.p1">Marketing</button>
+              <button type="button" role="tab" class="pillar-2" id="tab-bd" aria-controls="sc-bd" aria-selected="false" tabindex="-1" data-i18n="nav.p2">Business development</button>
+              <button type="button" role="tab" class="pillar-3" id="tab-fa" aria-controls="sc-fa" aria-selected="false" tabindex="-1" data-i18n="nav.p3">Financial advisory</button>
+            </div>
+            <div class="scene-stage">
+              <div class="scene sc-mk pillar-1 is-on" id="sc-mk" role="tabpanel" aria-labelledby="tab-mk">
+                <p class="sc-head" data-i18n="sc.mk">Three versions of one ad. The budget follows the winner.</p>
+                <ul class="sc-bars">
+                  <li><span data-i18n="ab.a">Ad A</span><b><i style="--w:53%"></i></b><em>1.8%</em></li>
+                  <li class="win"><span data-i18n="ab.b">Ad B</span><b><i style="--w:100%"></i></b><em>3.4%</em></li>
+                  <li><span data-i18n="ab.c">Ad C</span><b><i style="--w:62%"></i></b><em>2.1%</em></li>
+                </ul>
+                <div class="sc-kpis">
+                  <div><small data-i18n="dash.k1">Leads this month</small><strong class="num" data-to="312">312</strong></div>
+                  <div><small data-i18n="dash.k2">Cost per lead</small><strong class="num">$14</strong></div>
+                </div>
+                <div class="sc-result"><small data-i18n="j4.t">Deal won</small><strong class="num" data-to="4800" data-pre="$">$4,800</strong><span data-i18n="sc.mkr">traced to Ad B</span></div>
+              </div>
+              <div class="scene sc-bd pillar-2" id="sc-bd" role="tabpanel" aria-labelledby="tab-bd">
+                <p class="sc-head" data-i18n="sc.bd">Your market, ranked. Call the best fit first.</p>
+                <ul class="sc-bars sc-rank">
+                  <li class="win"><span><span data-i18n="wb.prospect">Prospect</span> A</span><b><i style="--w:92%"></i></b><em>92</em><mark class="sc-chip" data-i18n="sc.meet">Meeting booked</mark></li>
+                  <li><span><span data-i18n="wb.prospect">Prospect</span> B</span><b><i style="--w:83%"></i></b><em>83</em></li>
+                  <li><span><span data-i18n="wb.prospect">Prospect</span> C</span><b><i style="--w:83%"></i></b><em>83</em></li>
+                  <li><span><span data-i18n="wb.prospect">Prospect</span> D</span><b><i style="--w:82%"></i></b><em>82</em></li>
+                </ul>
+                <div class="sc-kpis">
+                  <div><small data-i18n="sc.k1">Prospects researched</small><strong class="num" data-to="140">140</strong></div>
+                  <div><small data-i18n="sc.k2">Decision-makers found</small><strong class="num" data-to="58">58</strong></div>
+                </div>
+                <div class="sc-result"><small data-i18n="sc.k3">Meetings booked</small><strong class="num" data-to="6">6</strong><span data-i18n="sc.bdr">from the top 20 prospects</span></div>
+              </div>
+              <div class="scene sc-fa pillar-3" id="sc-fa" role="tabpanel" aria-labelledby="tab-fa">
+                <p class="sc-head" data-i18n="sc.fa">Six months of revenue and costs, then the plan ahead.</p>
+                <div class="sc-chart" aria-hidden="true">
+                  <span style="--h:52%;--c:62%"></span><span style="--h:58%;--c:60%"></span><span style="--h:64%;--c:58%"></span><span style="--h:70%;--c:57%"></span><span style="--h:78%;--c:58%"></span><span style="--h:84%;--c:58%"></span><span class="fc" style="--h:90%;--c:57%"></span><span class="fc" style="--h:96%;--c:56%"></span>
+                </div>
+                <p class="sc-legend"><span class="lg-c" data-i18n="sc.cost">Costs</span><span class="lg-m" data-i18n="sc.margin">Margin</span><span class="lg-f" data-i18n="sc.fc">Forecast</span></p>
+                <div class="sc-kpis">
+                  <div><small data-i18n="sc.k4">Gross margin</small><strong class="num" data-to="42" data-post="%">42%</strong></div>
+                  <div><small data-i18n="sc.k5">Months of cash on hand</small><strong class="num" data-to="7">7</strong></div>
+                </div>
+                <div class="sc-result"><small data-i18n="sc.k6">Next step</small><strong class="sc-say" data-i18n="sc.far">Hiring in Q3 fits the plan</strong></div>
+              </div>
+            </div>
+            <p class="trail-note" data-i18n="show.note">Illustrative example with sample data.</p>
+          </figure>
       </div>
     </section>
 
