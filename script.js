@@ -243,6 +243,8 @@ if (form) {
     timer = setInterval(() => { cur = (cur + 1) % tabs.length; show(cur); }, 6500);
     box.addEventListener('pointerenter', stop, { once: true });
     box.addEventListener('focusin', stop, { once: true });
+    // Scenes differ in height: once the card scrolls out of view, stop rotating so the page below never shifts
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting && timer) stop(); }).observe(box);
   }
 })();
 
@@ -379,8 +381,12 @@ if (form) {
       return pick(id, other[0], other[1], wrap, v);
     }
     const { id, type, opts } = pending;
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    // An email typed where we asked for a name: keep it, and still ask for the name
+    if (id === 'name' && isEmail) { A.email = { val: v }; say(['chat.gotemail']); return inp.focus(); }
+    if (id === 'name' && junk(v, 'name')) { strikes += junk(v, '') ? 1 : 0; say(['chat.badname']); return inp.focus(); }
     if (opts.check && junk(v, opts.check)) { strikes++; say([opts.check === 'more' ? 'chat.vague' : 'chat.real']); return inp.focus(); }
-    if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
+    if (type === 'email' && !isEmail) { say(['chat.bademail']); return inp.focus(); }
     if (type === 'tel' && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
     A[id] = { val: v }; pending = null; setBar('text');
     next(opts.then || id);
@@ -398,7 +404,8 @@ if (form) {
       goal: () => { const f = FOCUS[A.goal.val] || FOCUS.gen; say([f[0]]).then(() => choose('focus', f[1])); },
       focus: () => say(['chat.q4']).then(() => choose('when', [['now', 'chat.w1'], ['soon', 'chat.w2'], ['explore', 'chat.w3']])),
       when: () => say(['chat.q5']).then(() => ask('name', 'text', { ac: 'name', label: 'form.name', check: 'name' })),
-      name: () => say(['chat.q6'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
+      name: () => A.email ? say(['chat.q6b'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone' }))
+        : say(['chat.q6'], { name: A.name.val.split(/\s+/)[0] }).then(() => ask('email', 'email', { ac: 'email', label: 'contact.email' })),
       email: () => say(['chat.qphone']).then(() => ask('phone', 'tel', { ac: 'tel', label: 'form.phone' })),
       phone: () => say(['chat.qreach']).then(() => choose('reach', [['email', 'chat.r1'], ['call', 'chat.r2'], ['text', 'chat.r3'], ['wa', 'chat.r4']])),
       reach: () => say(['chat.q7']).then(() => ask('website', 'text', { ac: 'organization', label: 'form.website', check: 'company' })),
@@ -470,4 +477,81 @@ if (form) {
     if (page === 'contact' || page === 'thank-you') return;
     a.addEventListener('click', e => { e.preventDefault(); if (typeof closeMenu === 'function') closeMenu(); open(a.dataset.i18n === 'pk.cta' ? 'all' : undefined); });
   });
+})();
+
+// Financial advisory scene: actual vs budget vs forecast, with tooltips and colour-coded KPI cards
+(function () {
+  const box = document.querySelector('[data-fa-chart]');
+  const tr = k => (window.t ? window.t(k) : k);
+  // Sample data in $K. Actual Jan–Sep, forecast Oct–Dec, budget all year.
+  const budget = [115, 118, 122, 125, 128, 130, 134, 137, 141, 144, 148, 152];
+  const actual = [112, 121, 126, 129, 136, 138, 143, 147, 158];
+  const forecast = [null, null, null, null, null, null, null, null, 158, 162, 167, 171];
+  // Within half a percent of budget counts as in line (gray)
+  const tone = (pct, lowerBetter) => Math.abs(pct) < 0.5 ? 'flat' : ((pct > 0) !== !!lowerBetter ? 'fav' : 'unfav');
+  const money = v => '$' + v.toLocaleString('en-US') + 'K';
+  const signed = (v, suf) => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toLocaleString('en-US', { maximumFractionDigits: 1 }) + suf;
+
+  document.querySelectorAll('.kpi').forEach(k => {
+    const a = parseFloat(k.dataset.act), b = parseFloat(k.dataset.bud);
+    const pct = (a - b) / b * 100, lower = k.hasAttribute('data-lower-better');
+    k.classList.add(tone(pct, lower), Math.abs(pct) < 0.5 ? 'flat' : a > b ? 'up' : 'down');
+    k.addEventListener('click', () => {
+      const open = k.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll('.kpi').forEach(o => o.setAttribute('aria-expanded', 'false'));
+      k.setAttribute('aria-expanded', String(open));
+    });
+  });
+  if (!box) return;
+
+  const svg = box.querySelector('svg'), tip = box.querySelector('.fa-tip');
+  const W = 320, H = 168, L = 30, R = 6, T = 8, B = 20, max = 200;
+  const pw = W - L - R, ph = H - T - B, slot = pw / 12;
+  const x = i => L + slot * i + slot / 2, y = v => T + ph - (v / max) * ph;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([a, v]) => n.setAttribute(a, v)); (parent || svg).appendChild(n); return n; };
+  let months = [];
+  const monthNames = () => { months = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat(document.documentElement.lang || 'en', { month: 'short' }).format(new Date(2026, i, 15)).replace('.', '')); };
+  monthNames();
+
+  const grid = el('g', { class: 'grid' }), ax = el('g', { class: 'ax' });
+  [0, 50, 100, 150, 200].forEach(v => {
+    el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v) }, grid);
+    el('text', { x: L - 4, y: y(v) + 3, 'text-anchor': 'end' }, ax).textContent = '$' + v + 'K';
+  });
+  const mLabels = months.map((m, i) => el('text', { x: x(i), y: H - 6, 'text-anchor': 'middle' }, ax));
+  const label = () => { monthNames(); mLabels.forEach((t, i) => { t.textContent = months[i].slice(0, 3); }); };
+  label();
+  // Month names follow the language switcher
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  const bw = slot * 0.56;
+  const bars = actual.map((v, i) => el('rect', { class: 'bar', x: x(i) - bw / 2, y: y(v), width: bw, height: y(0) - y(v), rx: 2, style: 'animation-delay:' + (i * 0.05) + 's' }));
+  el('polyline', { class: 'budget', points: budget.map((v, i) => x(i) + ',' + y(v)).join(' ') });
+  el('polyline', { class: 'fcast', points: forecast.map((v, i) => v == null ? null : x(i) + ',' + y(v)).filter(Boolean).join(' ') });
+  forecast.forEach((v, i) => { if (v != null && i > 8) el('circle', { class: 'dot', cx: x(i), cy: y(v), r: 2.5 }); });
+
+  let hot = -1;
+  function show(i) {
+    hide(); hot = i;
+    const isAct = i < actual.length, v = isAct ? actual[i] : forecast[i], b = budget[i];
+    const diff = v - b, pct = diff / b * 100, cls = tone(pct);
+    tip.innerHTML = '<b>' + months[i] + ' 2026</b>' +
+      '<span>' + tr(isAct ? 'sc.act' : 'sc.fc2') + '<strong>' + money(v) + '</strong></span>' +
+      '<span>' + tr('sc.bud') + '<strong>' + money(b) + '</strong></span>' +
+      '<span class="' + cls + '">' + tr('sc.var') + '<strong>' + signed(diff, 'K').replace(/^([+−±])/, '$1$$') + ' (' + signed(Math.round(pct * 10) / 10, '%') + ')</strong></span>';
+    const r = box.getBoundingClientRect(), s = r.width / W;
+    const px = Math.min(Math.max(x(i) * s, 80), r.width - 80);
+    tip.style.left = px + 'px'; tip.style.top = (y(Math.max(v, b)) * s) + 'px';
+    tip.hidden = false;
+    if (bars[i]) bars[i].classList.add('is-hot');
+  }
+  function hide() { tip.hidden = true; if (bars[hot]) bars[hot].classList.remove('is-hot'); hot = -1; }
+  months.forEach((m, i) => {
+    const h = el('rect', { class: 'hit', x: L + slot * i, y: T, width: slot, height: ph, tabindex: 0, role: 'button', 'aria-label': m });
+    h.addEventListener('pointerenter', () => show(i));
+    h.addEventListener('focus', () => show(i));
+    h.addEventListener('click', () => (hot === i ? hide() : show(i)));
+    h.addEventListener('blur', hide);
+  });
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
 })();
