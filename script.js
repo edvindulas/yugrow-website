@@ -505,7 +505,7 @@ if (form) {
   if (!box) return;
 
   const svg = box.querySelector('svg'), tip = box.querySelector('.fa-tip');
-  const W = 320, H = 168, L = 30, R = 6, T = 8, B = 20, max = 200;
+  const W = 320, H = 140, L = 30, R = 6, T = 6, B = 18, max = 200;
   const pw = W - L - R, ph = H - T - B, slot = pw / 12;
   const x = i => L + slot * i + slot / 2, y = v => T + ph - (v / max) * ph;
   const NS = 'http://www.w3.org/2000/svg';
