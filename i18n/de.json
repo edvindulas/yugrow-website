@@ -530,5 +530,7 @@
  "chat.r4": "WhatsApp",
  "chat.vague": "Können Sie etwas mehr zu Ihrem Unternehmen oder Ihrem Ziel sagen? Das hilft uns bei der Vorbereitung.",
  "chat.real": "Hmm, das sieht nicht ganz richtig aus. Können Sie es prüfen?",
- "chat.pick": "Tippen Sie auf eine der Optionen oben oder schreiben Sie Ihre Antwort in eigenen Worten."
+ "chat.pick": "Tippen Sie auf eine der Optionen oben oder schreiben Sie Ihre Antwort in eigenen Worten.",
+ "chat.noted": "Verstanden, ich habe das zu Ihrer Nachricht hinzugefügt.",
+ "chat.after": "Danke! Ihre Angaben sind schon bei unserem Team. Für alles Weitere schreiben Sie an hello@yugrowagency.com."
 }

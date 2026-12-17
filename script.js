@@ -267,7 +267,8 @@ if (form) {
   const log = panel.querySelector('.chat-log'), reply = panel.querySelector('.chat-reply');
 
   const A = {}; // answers: key -> { key, text }
-  let started = false, busy = false, strikes = 0;
+  let started = false, busy = false, strikes = 0, sent = false;
+  const notes = [];
 
   // Light checks against joke answers. They can't stop a determined person, but they ask
   // for a real answer, and leads that needed several retries arrive flagged in the subject.
@@ -297,12 +298,13 @@ if (form) {
       // Type for a moment that grows with the message, like a person would
       // with a little randomness so it never feels mechanical
       const jitter = 0.7 + Math.random() * 0.7;
+      // The typing dots stay up from one message to the next, so the visitor can tell the bot is not finished
       const wait = Math.round(Math.min(2600, (700 + tr(k).length * 20) * jitter));
       setTimeout(() => {
         let txt = tr(k); Object.entries(vars || {}).forEach(([a, b]) => { txt = txt.replace('{' + a + '}', esc(b)); });
-        dots.innerHTML = txt; scroll(); setTimeout(res, 250 + Math.random() * 450);
+        dots.innerHTML = txt; scroll(); res();
       }, wait);
-    })), Promise.resolve()).then(() => { talking--; });
+    })), Promise.resolve()).then(() => { talking--; setTimeout(() => { if (!talking && queue.length) handle(queue.shift()); }, 0); });
   }
   // One message box stays at the bottom the whole time, like a real chat.
   // On tap-answer steps, typing works too: it matches an option or counts as "Something else".
@@ -319,10 +321,10 @@ if (form) {
     sendBtn.setAttribute('aria-label', tr('chat.go'));
   }
   setBar('text');
-  function pick(id, val, key, wrap, more) {
+  function pick(id, val, key, wrap, more, typed) {
     A[id] = { val, key }; wrap.remove(); pending = null;
-    if (more) { A[id + 'More'] = { val: more }; bubble(esc(more), 'me'); return next(id); }
-    bubble(esc(tr(key)), 'me');
+    if (more) { A[id + 'More'] = { val: more }; return next(id); }
+    if (!typed) bubble(esc(tr(key)), 'me');
     // "Other" and "Not sure yet" always ask the visitor to say more
     if (val === 'other' || val === 'unsure') say(['chat.qother']).then(() => ask(id + 'More', 'text', { label: 'chat.ph', then: id, check: 'more' }));
     else next(id);
@@ -345,29 +347,44 @@ if (form) {
     inp.focus({ preventScroll: true });
   }
   const norm = v => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N} ]/gu, '').trim();
+  // Visitors can type any time. What they send shows on their side straight away;
+  // if the chat is still typing, the message waits its turn and is answered next.
+  const queue = [];
   bar.addEventListener('submit', e => {
     e.preventDefault();
     const v = inp.value.trim();
-    if (!v || talking) return inp.focus();
-    if (!pending) { inp.value = ''; return say(['chat.pick']); }
+    if (!v) return inp.focus();
+    inp.value = ''; bubble(esc(v), 'me');
+    if (talking) queue.push(v); else handle(v);
+    inp.focus({ preventScroll: true });
+  });
+  function handle(v) {
+    if (!pending) {
+      if (sent) return say(['chat.after']);
+      if (junk(v, '')) { strikes++; return say(['chat.real']); }
+      notes.push(v); return say(['chat.noted']);
+    }
     if (pending.kind === 'choice') {
       const { id, opts, wrap } = pending;
       const n = norm(v);
       const hit = opts.find(([, key]) => norm(tr(key)) === n) || (n.length >= 3 && opts.find(([, key]) => norm(tr(key)).startsWith(n)));
-      if (hit) { inp.value = ''; return pick(id, hit[0], hit[1], wrap); }
+      if (hit) return pick(id, hit[0], hit[1], wrap, null, true);
       const other = opts.find(([val]) => val === 'other' || val === 'unsure');
-      if (!other) { inp.value = ''; return say(['chat.pick']); }
-      if (junk(v, 'more')) { strikes++; inp.value = ''; return say(['chat.vague']); }
-      inp.value = '';
+      if (!other) {
+        // Their own words are fine here too ("next week", "call after 5pm")
+        if (junk(v, '')) { strikes++; return say(['chat.real']); }
+        A[id] = { val: 'own', text: v }; wrap.remove(); pending = null; return next(id);
+      }
+      if (junk(v, 'more')) { strikes++; return say(['chat.vague']); }
       return pick(id, other[0], other[1], wrap, v);
     }
     const { id, type, opts } = pending;
-    if (opts.check && junk(v, opts.check)) { strikes++; inp.value = ''; say([opts.check === 'more' ? 'chat.vague' : 'chat.real']); return inp.focus(); }
+    if (opts.check && junk(v, opts.check)) { strikes++; say([opts.check === 'more' ? 'chat.vague' : 'chat.real']); return inp.focus(); }
     if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say(['chat.bademail']); return inp.focus(); }
     if (type === 'tel' && (v.replace(/\D/g, '').length < 7 || /[^\d\s()+.\-]/.test(v))) { say(['chat.badphone']); return inp.focus(); }
-    A[id] = { val: v }; inp.value = ''; pending = null; setBar('text');
-    bubble(esc(v), 'me'); next(opts.then || id);
-  });
+    A[id] = { val: v }; pending = null; setBar('text');
+    next(opts.then || id);
+  }
 
   const FOCUS = {
     mk: ['chat.q2mk', [['l', 'chat.mk1'], ['b', 'chat.mk2'], ['a', 'chat.mk3'], ['c', 'chat.mk4'], ['other', 'chat.other']]],
@@ -401,16 +418,17 @@ if (form) {
   async function submit(btn, box) {
     if (busy) return; busy = true; btn.disabled = true; btn.textContent = tr('chat.sending');
     const interest = en(A.goal.key);
+    const label = x => (x.key ? en(x.key) : x.text);
     const details = [
       'Wants to grow: ' + interest + (A.goalMore ? ' (' + A.goalMore.val + ')' : ''),
       'Focus: ' + en(A.focus.key) + (A.focusMore ? ' (' + A.focusMore.val + ')' : ''),
-      'Timing: ' + en(A.when.key),
-      'Preferred contact: ' + en(A.reach.key),
+      'Timing: ' + label(A.when),
+      'Preferred contact: ' + label(A.reach),
       'Language: ' + (document.documentElement.lang || 'en'),
-    ].join('\n');
+    ].concat(notes.map(n => 'Note: ' + n)).join('\n');
     const body = {
       access_key: ACCESS_KEY, subject: (strikes >= 2 ? '[Check: possible joke entry] ' : '') + 'New chat lead from yugrowagency.com', from_name: 'YU/GROW website chat',
-      name: A.name.val, email: A.email.val, phone: A.phone.val, website: A.website.val, preferred_contact: en(A.reach.key), interest, details, page: location.pathname,
+      name: A.name.val, email: A.email.val, phone: A.phone.val, website: A.website.val, preferred_contact: label(A.reach), interest, details, page: location.pathname,
     };
     try {
       const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
@@ -419,6 +437,7 @@ if (form) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success !== true) throw new Error(data.message || 'HTTP ' + res.status);
       box.remove();
+      sent = true; pending = null;
       say(['chat.done'], { name: A.name.val.split(/\s+/)[0] });
       if (window.track) window.track('generate_lead', { form: 'chat', interest, form_page: page });
     } catch (err) {
@@ -428,7 +447,7 @@ if (form) {
       if (window.track) window.track('form_error', { reason: String(err && err.message || 'error').slice(0, 100), form: 'chat' });
     }
   }
-  function restart() { Object.keys(A).forEach(k => delete A[k]); log.innerHTML = ''; pending = null; inp.value = ''; setBar('text'); busy = false; strikes = 0; next('start'); }
+  function restart() { queue.length = 0; Object.keys(A).forEach(k => delete A[k]); log.innerHTML = ''; pending = null; inp.value = ''; setBar('text'); busy = false; strikes = 0; sent = false; notes.length = 0; next('start'); }
 
   let lastFocus = null;
   function open(goal) {

@@ -47,6 +47,8 @@
   "chat.vague": "Could you add a bit more detail about your business or what you're hoping for? That helps us prepare.",
   "chat.real": "Hmm, that doesn't look quite right. Could you check it?",
   "chat.pick": "Tap one of the options above, or type your answer in your own words.",
+  "chat.noted": "Got it, I've added that to your message.",
+  "chat.after": "Thanks! Your details are already with our team. For anything else, email hello@yugrowagency.com.",
   "chat.q3": "How big is your team?",
   "chat.s1": "1 to 10",
   "chat.s2": "11 to 50",
