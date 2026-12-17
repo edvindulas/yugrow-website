@@ -781,3 +781,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 40; background: r
 body:has(.nav.open)::after { opacity: 1; visibility: visible; pointer-events: auto; }
 @media (min-width: 1101px) { body:has(.nav-group:hover, .nav-group:focus-within)::after { opacity: 1; visibility: visible; } }
 @media (prefers-reduced-motion: reduce) { body::after { transition: none; } }
+
+/* How it works: how each pillar starts */
+.starts-section { border-top: 1px solid var(--color-rule); }
+.starts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); }
+.starts .other-card { align-content: start; }
+.start-what { font-style: normal; font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--pc-text); }
+@media (max-width: 960px) { .starts { grid-template-columns: minmax(0, 1fr); } }

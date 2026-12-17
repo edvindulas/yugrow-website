@@ -177,7 +177,7 @@ if (form) {
       const lines = ['Name: ' + (fd.get('name') || ''), 'Email: ' + (fd.get('email') || ''), 'Phone: ' + (fd.get('phone') || ''),
         'Website: ' + (fd.get('website') || ''), 'Needs: ' + interest];
       const mail = document.createElement('a');
-      mail.href = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free strategy call request') + '&body=' + encodeURIComponent(lines.join('\n'));
+      mail.href = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent(lines.join('\n'));
       mail.textContent = t('js.mailto');
       note.textContent = t('js.error2') + ' ';
       note.appendChild(mail);
@@ -186,7 +186,7 @@ if (form) {
       }
       sending = false;
       btn.disabled = false;
-      btn.textContent = t('form.submit');
+      btn.textContent = t('form.submit2');
     }
   });
 
@@ -194,6 +194,6 @@ if (form) {
   window.addEventListener('pageshow', () => {
     sending = false;
     btn.disabled = false;
-    btn.textContent = t('form.submit');
+    btn.textContent = t('form.submit2');
   });
 }
