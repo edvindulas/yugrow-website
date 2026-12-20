@@ -953,15 +953,12 @@ a.pillar:has(.pillar-tag) { grid-template-rows: auto auto 1fr auto; align-conten
 .stage .step-d { color: var(--pc-text, var(--color-muted)); font-weight: 700; font-size: var(--text-sm); }
 .stage .step-svc { line-height: 1.5; }
 
-/* Financial advisory: six service cards and the flexible-support note */
-.fa-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
-.fa-card { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-lg) var(--space-md); background: var(--color-paper-2); border-top: 3px solid var(--pc); }
-.fa-card strong { font-size: var(--text-title); line-height: 1.25; }
-.fa-card .step-d { color: var(--pc-text); font-weight: 700; font-size: var(--text-sm); }
-.fa-card .step-svc { line-height: 1.5; margin-top: var(--space-xs); }
+/* Financial advisory: embedded interactive dashboard and the flexible-support note */
+.fa-demo figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-md); }
+.fa-demo-open { color: var(--pc-text, var(--color-accent-text)); font-weight: 700; }
+.fa-demo-frame { border: 1px solid var(--color-rule-2); border-radius: 12px; overflow: hidden; background: #050B1A; }
+.fa-demo-frame iframe { display: block; width: 100%; height: calc(100vh - var(--header-h) - 32px); height: calc(100dvh - var(--header-h) - 32px); min-height: 560px; border: 0; background: #050B1A; }
 .fa-flex { margin: var(--space-xl) 0 0; max-width: 72ch; font-size: var(--text-md); line-height: 1.6; color: var(--color-ink-2); padding-left: var(--space-lg); border-left: 3px solid var(--pc); }
-@media (max-width: 1000px) { .fa-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .fa-cards { grid-template-columns: minmax(0, 1fr); } }
 
 /* Hero financial scene: actual vs budget vs forecast, four KPI cards */
 .sc-kicker { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--pc-text); }
