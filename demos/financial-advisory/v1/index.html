@@ -266,7 +266,10 @@ function popup(title,content){
 const close=()=>{$('dialog').close()}
 function toast(m){clearTimeout(toastTimer);$('.toast').textContent=m;toastTimer=setTimeout(()=>$('.toast').textContent='',3300)}
 function scrollToEl(el){
- el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ el.focus({preventScroll:true})
+ // Scroll only this document. scrollIntoView would also scroll the parent page when embedded in an iframe.
+ const top=el.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(el).scrollMarginTop)||0)
+ window.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 function chartDetail(i){
  const o=charts[i]
