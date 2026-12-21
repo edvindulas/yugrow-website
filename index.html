@@ -71,7 +71,7 @@
   }
 }
   </script>
-  <link rel="stylesheet" href="/styles.min.css?v=ff63f50eae">
+  <link rel="stylesheet" href="/styles.min.css?v=9154f2c3c0">
 </head>
 <body id="top" data-page="home">
   <!-- ===== Header ===== -->
@@ -117,8 +117,9 @@
   </header>
 
   <main>
-    <!-- ===== Hero (Stage): the head on five columns, one lead traced on seven ===== -->
-    <section class="hero">
+    <!-- ===== Hero: the logo slash comes apart into a rising field (scenes.js) ===== -->
+    <section class="hero hero-field">
+      <canvas id="slashField" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-text">
           <h1 class="hero-title" data-i18n="hero.title2">Grow with <span class="grad">confidence</span></h1>
@@ -128,80 +129,89 @@
             <a href="/services/" class="btn btn-ghost" data-i18n="hero.cta2">See what we do</a>
           </div>
         </div>
+      </div>
+    </section>
 
-          <figure class="scenes" aria-labelledby="scTitle">
-            <figcaption class="scenes-head" id="scTitle" data-i18n="sc.title">Pick a pillar to see what it could look like for you</figcaption>
-            <div class="scene-tabs" role="tablist" aria-labelledby="scTitle">
-              <button type="button" role="tab" class="pillar-1" id="tab-mk" aria-controls="sc-mk" aria-selected="true" data-i18n="nav.p1">Marketing</button>
-              <button type="button" role="tab" class="pillar-2" id="tab-bd" aria-controls="sc-bd" aria-selected="false" tabindex="-1" data-i18n="nav.p2">Business Development</button>
-              <button type="button" role="tab" class="pillar-3" id="tab-fa" aria-controls="sc-fa" aria-selected="false" tabindex="-1" data-i18n="nav.p3">Financial Advisory</button>
+    <!-- ===== Try it: one example per pillar ===== -->
+    <section class="section try-it">
+      <div class="container try-grid">
+        <div class="try-text">
+          <h2 data-i18n="try.title">See what it could look like for you</h2>
+          <p class="lead" data-i18n="try.lead">Three examples, one for each way we work. Tap through them.</p>
+        </div>
+        <figure class="scenes" aria-labelledby="scTitle">
+          <figcaption class="scenes-head" id="scTitle" data-i18n="sc.title">Pick a pillar to see what it could look like for you</figcaption>
+          <div class="scene-tabs" role="tablist" aria-labelledby="scTitle">
+            <button type="button" role="tab" class="pillar-1" id="tab-mk" aria-controls="sc-mk" aria-selected="true" data-i18n="nav.p1">Marketing</button>
+            <button type="button" role="tab" class="pillar-2" id="tab-bd" aria-controls="sc-bd" aria-selected="false" tabindex="-1" data-i18n="nav.p2">Business Development</button>
+            <button type="button" role="tab" class="pillar-3" id="tab-fa" aria-controls="sc-fa" aria-selected="false" tabindex="-1" data-i18n="nav.p3">Financial Advisory</button>
+          </div>
+          <div class="scene-stage">
+            <div class="scene sc-mk pillar-1 is-on" id="sc-mk" role="tabpanel" aria-labelledby="tab-mk">
+              <p class="sc-head" data-i18n="sc.mk">Three versions of one ad. The budget follows the winner.</p>
+              <ul class="sc-bars">
+                <li><span data-i18n="ab.a">Ad A</span><b><i style="--w:53%"></i></b><em>1.8%</em></li>
+                <li class="win"><span data-i18n="ab.b">Ad B</span><b><i style="--w:100%"></i></b><em>3.4%</em></li>
+                <li><span data-i18n="ab.c">Ad C</span><b><i style="--w:62%"></i></b><em>2.1%</em></li>
+              </ul>
+              <div class="sc-kpis">
+                <div><small data-i18n="dash.k1">Leads this month</small><strong class="num" data-to="312">312</strong></div>
+                <div><small data-i18n="dash.k2">Cost per lead</small><strong class="num">$14</strong></div>
+              </div>
+              <div class="sc-result"><small data-i18n="j4.t">Deal won</small><strong class="num" data-to="4800" data-pre="$">$4,800</strong><span data-i18n="sc.mkr">traced to Ad B</span></div>
+              <a class="text-link sc-link" href="/services/marketing/" data-i18n="sc.l1">See how marketing works</a>
             </div>
-            <div class="scene-stage">
-              <div class="scene sc-mk pillar-1 is-on" id="sc-mk" role="tabpanel" aria-labelledby="tab-mk">
-                <p class="sc-head" data-i18n="sc.mk">Three versions of one ad. The budget follows the winner.</p>
-                <ul class="sc-bars">
-                  <li><span data-i18n="ab.a">Ad A</span><b><i style="--w:53%"></i></b><em>1.8%</em></li>
-                  <li class="win"><span data-i18n="ab.b">Ad B</span><b><i style="--w:100%"></i></b><em>3.4%</em></li>
-                  <li><span data-i18n="ab.c">Ad C</span><b><i style="--w:62%"></i></b><em>2.1%</em></li>
-                </ul>
-                <div class="sc-kpis">
-                  <div><small data-i18n="dash.k1">Leads this month</small><strong class="num" data-to="312">312</strong></div>
-                  <div><small data-i18n="dash.k2">Cost per lead</small><strong class="num">$14</strong></div>
-                </div>
-                <div class="sc-result"><small data-i18n="j4.t">Deal won</small><strong class="num" data-to="4800" data-pre="$">$4,800</strong><span data-i18n="sc.mkr">traced to Ad B</span></div>
-                <a class="text-link sc-link" href="/services/marketing/" data-i18n="sc.l1">See how marketing works</a>
+            <div class="scene sc-bd pillar-2" id="sc-bd" role="tabpanel" aria-labelledby="tab-bd">
+              <p class="sc-head" data-i18n="sc.bd">Your market, ranked. Call the best fit first.</p>
+              <ul class="sc-bars sc-rank">
+                <li class="win"><span><span data-i18n="wb.prospect">Prospect</span> A</span><b><i style="--w:92%"></i></b><em>92</em><mark class="sc-chip" data-i18n="sc.meet">Meeting booked</mark></li>
+                <li><span><span data-i18n="wb.prospect">Prospect</span> B</span><b><i style="--w:83%"></i></b><em>83</em></li>
+                <li><span><span data-i18n="wb.prospect">Prospect</span> C</span><b><i style="--w:83%"></i></b><em>83</em></li>
+                <li><span><span data-i18n="wb.prospect">Prospect</span> D</span><b><i style="--w:82%"></i></b><em>82</em></li>
+              </ul>
+              <div class="sc-kpis">
+                <div><small data-i18n="sc.k1">Prospects researched</small><strong class="num" data-to="140">140</strong></div>
+                <div><small data-i18n="sc.k2">Decision-makers found</small><strong class="num" data-to="58">58</strong></div>
               </div>
-              <div class="scene sc-bd pillar-2" id="sc-bd" role="tabpanel" aria-labelledby="tab-bd">
-                <p class="sc-head" data-i18n="sc.bd">Your market, ranked. Call the best fit first.</p>
-                <ul class="sc-bars sc-rank">
-                  <li class="win"><span><span data-i18n="wb.prospect">Prospect</span> A</span><b><i style="--w:92%"></i></b><em>92</em><mark class="sc-chip" data-i18n="sc.meet">Meeting booked</mark></li>
-                  <li><span><span data-i18n="wb.prospect">Prospect</span> B</span><b><i style="--w:83%"></i></b><em>83</em></li>
-                  <li><span><span data-i18n="wb.prospect">Prospect</span> C</span><b><i style="--w:83%"></i></b><em>83</em></li>
-                  <li><span><span data-i18n="wb.prospect">Prospect</span> D</span><b><i style="--w:82%"></i></b><em>82</em></li>
-                </ul>
-                <div class="sc-kpis">
-                  <div><small data-i18n="sc.k1">Prospects researched</small><strong class="num" data-to="140">140</strong></div>
-                  <div><small data-i18n="sc.k2">Decision-makers found</small><strong class="num" data-to="58">58</strong></div>
-                </div>
-                <div class="sc-result"><small data-i18n="sc.k3">Meetings booked</small><strong class="num" data-to="6">6</strong><span data-i18n="sc.bdr">from the top 20 prospects</span></div>
-                <a class="text-link sc-link" href="/services/business-development/" data-i18n="sc.l2">See how business development works</a>
-              </div>
-              <div class="scene sc-fa pillar-3" id="sc-fa" role="tabpanel" aria-labelledby="tab-fa">
-                <p class="sc-kicker" data-i18n="sc.fat">Financial Performance &amp; Forecasting</p>
-                <p class="sc-head sc-sub" data-i18n="sc.fa2">Monitor revenue, profitability, and operating expenses while evaluating future financial performance.</p>
-                <div class="fa-chart" data-fa-chart>
-                  <svg viewBox="0 0 320 140" role="img" aria-labelledby="faChartLbl"><title id="faChartLbl" data-i18n="sc.chartlbl">Monthly revenue from January to December in USD: actual revenue as bars through September, budget as a line, and forecast for October to December as a dashed line.</title></svg>
-                  <div class="fa-tip" hidden></div>
-                </div>
-                <p class="sc-legend"><span class="lg-a" data-i18n="sc.act">Actual revenue</span><span class="lg-b" data-i18n="sc.bud">Budget</span><span class="lg-f" data-i18n="sc.fc2">Forecast</span></p>
-                <div class="fa-kpis">
-                  <button type="button" class="kpi" aria-expanded="false" data-act="1210" data-bud="1150">
-                    <small data-i18n="sc.ytdrev">YTD revenue</small><strong class="num">$1.21M</strong>
-                    <span class="kpi-var"><i class="kpi-arrow" aria-hidden="true"></i>+$60K (+5.2%) <span data-i18n="sc.vsb">vs budget</span></span>
-                    <span class="kpi-more"><span><span data-i18n="sc.actual">Actual</span><b class="num">$1,210K</b></span><span><span data-i18n="sc.bud">Budget</span><b class="num">$1,150K</b></span></span>
-                  </button>
-                  <button type="button" class="kpi" aria-expanded="false" data-act="41.0" data-bud="40.0">
-                    <small data-i18n="sc.gm">Gross margin</small><strong class="num">41.0%</strong>
-                    <span class="kpi-var"><i class="kpi-arrow" aria-hidden="true"></i>+1.0 pts <span data-i18n="sc.vsb">vs budget</span></span>
-                    <span class="kpi-more"><span><span data-i18n="sc.actual">Actual</span><b class="num">41.0%</b></span><span><span data-i18n="sc.bud">Budget</span><b class="num">40.0%</b></span></span>
-                  </button>
-                  <button type="button" class="kpi" aria-expanded="false" data-act="200" data-bud="160">
-                    <small data-i18n="sc.ebitda">YTD EBITDA</small><strong class="num">$200K</strong>
-                    <span class="kpi-var"><i class="kpi-arrow" aria-hidden="true"></i>+$40K (+25%) <span data-i18n="sc.vsb">vs budget</span></span>
-                    <span class="kpi-more"><span><span data-i18n="sc.actual">Actual</span><b class="num">$200K</b></span><span><span data-i18n="sc.bud">Budget</span><b class="num">$160K</b></span><span><span data-i18n="sc.margin2">EBITDA margin</span><b class="num">16.5%</b></span></span>
-                  </button>
-                  <button type="button" class="kpi" aria-expanded="false" data-act="296" data-bud="300" data-lower-better>
-                    <small data-i18n="sc.opex">Operating expenses</small><strong class="num">$296K</strong>
-                    <span class="kpi-var"><i class="kpi-arrow" aria-hidden="true"></i>−$4K (−1.3%) <span data-i18n="sc.vsb">vs budget</span></span>
-                    <span class="kpi-more"><span><span data-i18n="sc.actual">Actual</span><b class="num">$296K</b></span><span><span data-i18n="sc.bud">Budget</span><b class="num">$300K</b></span></span>
-                  </button>
-                </div>
-                <div class="sc-result"><small data-i18n="sc.k6b">Insight</small><p class="sc-insight" data-i18n="sc.far2">YTD EBITDA is 25% above budget, driven by stronger revenue, improved gross margins and lower operating expenses. Evaluate opportunities to reinvest in growth initiatives while maintaining current cost efficiencies.</p></div>
-                <a class="text-link sc-link" href="/services/financial-advisory/" data-i18n="sc.l3">See how financial advisory works</a>
-              </div>
+              <div class="sc-result"><small data-i18n="sc.k3">Meetings booked</small><strong class="num" data-to="6">6</strong><span data-i18n="sc.bdr">from the top 20 prospects</span></div>
+              <a class="text-link sc-link" href="/services/business-development/" data-i18n="sc.l2">See how business development works</a>
             </div>
-            <p class="trail-note" data-i18n="show.note">Illustrative example with sample data.</p>
-          </figure>
+            <div class="scene sc-fa pillar-3" id="sc-fa" role="tabpanel" aria-labelledby="tab-fa">
+              <p class="sc-kicker" data-i18n="sc.fat">Financial Performance &amp; Forecasting</p>
+              <p class="sc-head sc-sub" data-i18n="sc.fa2">Monitor revenue, profitability, and operating expenses while evaluating future financial performance.</p>
+              <div class="fa-chart" data-fa-chart>
+                <svg viewBox="0 0 320 140" role="img" aria-labelledby="faChartLbl"><title id="faChartLbl" data-i18n="sc.chartlbl">Monthly revenue from January to December in USD: actual revenue as bars through September, budget as a line, and forecast for October to December as a dashed line.</title></svg>
+                <div class="fa-tip" hidden></div>
+              </div>
+              <p class="sc-legend"><span class="lg-a" data-i18n="sc.act">Actual revenue</span><span class="lg-b" data-i18n="sc.bud">Budget</span><span class="lg-f" data-i18n="sc.fc2">Forecast</span></p>
+              <div class="fa-kpis">
+                <button type="button" class="kpi" aria-expanded="false" data-act="1210" data-bud="1150">
+                  <small data-i18n="sc.ytdrev">YTD revenue</small><strong class="num">$1.21M</strong>
+                  <span class="kpi-var"><i class="kpi-arrow" aria-hidden="true"></i>+$60K (+5.2%) <span data-i18n="sc.vsb">vs budget</span></span>
+                  <span class="kpi-more"><span><span data-i18n="sc.actual">Actual</span><b class="num">$1,210K</b></span><span><span data-i18n="sc.bud">Budget</span><b class="num">$1,150K</b></span></span>
+                </button>
+                <button type="button" class="kpi" aria-expanded="false" data-act="41.0" data-bud="40.0">
+                  <small data-i18n="sc.gm">Gross margin</small><strong class="num">41.0%</strong>
+                  <span class="kpi-var"><i class="kpi-arrow" aria-hidden="true"></i>+1.0 pts <span data-i18n="sc.vsb">vs budget</span></span>
+                  <span class="kpi-more"><span><span data-i18n="sc.actual">Actual</span><b class="num">41.0%</b></span><span><span data-i18n="sc.bud">Budget</span><b class="num">40.0%</b></span></span>
+                </button>
+                <button type="button" class="kpi" aria-expanded="false" data-act="200" data-bud="160">
+                  <small data-i18n="sc.ebitda">YTD EBITDA</small><strong class="num">$200K</strong>
+                  <span class="kpi-var"><i class="kpi-arrow" aria-hidden="true"></i>+$40K (+25%) <span data-i18n="sc.vsb">vs budget</span></span>
+                  <span class="kpi-more"><span><span data-i18n="sc.actual">Actual</span><b class="num">$200K</b></span><span><span data-i18n="sc.bud">Budget</span><b class="num">$160K</b></span><span><span data-i18n="sc.margin2">EBITDA margin</span><b class="num">16.5%</b></span></span>
+                </button>
+                <button type="button" class="kpi" aria-expanded="false" data-act="296" data-bud="300" data-lower-better>
+                  <small data-i18n="sc.opex">Operating expenses</small><strong class="num">$296K</strong>
+                  <span class="kpi-var"><i class="kpi-arrow" aria-hidden="true"></i>−$4K (−1.3%) <span data-i18n="sc.vsb">vs budget</span></span>
+                  <span class="kpi-more"><span><span data-i18n="sc.actual">Actual</span><b class="num">$296K</b></span><span><span data-i18n="sc.bud">Budget</span><b class="num">$300K</b></span></span>
+                </button>
+              </div>
+              <div class="sc-result"><small data-i18n="sc.k6b">Insight</small><p class="sc-insight" data-i18n="sc.far2">YTD EBITDA is 25% above budget, driven by stronger revenue, improved gross margins and lower operating expenses. Evaluate opportunities to reinvest in growth initiatives while maintaining current cost efficiencies.</p></div>
+              <a class="text-link sc-link" href="/services/financial-advisory/" data-i18n="sc.l3">See how financial advisory works</a>
+            </div>
+          </div>
+          <p class="trail-note" data-i18n="show.note">Illustrative example with sample data.</p>
+        </figure>
       </div>
     </section>
 
@@ -228,6 +238,32 @@
             <p data-i18n="p3.d">Understand your financial performance, identify opportunities to improve margins and evaluate growth investments through financial planning, customized reporting and business analytics.</p>
             <span class="pillar-go" data-i18n="pillar.link">See the details</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Growth calculator ===== -->
+    <section class="calc" id="calc">
+      <div class="container calc-grid">
+        <div class="calc-in">
+          <h2 data-i18n="calc.title">What could better numbers be worth?</h2>
+          <p class="calc-lead" data-i18n="calc.lead">Set these to match your business.</p>
+          <div class="calc-rows">
+            <div class="calc-row"><label for="cBudget" data-i18n="calc.budget">Monthly ad budget</label><output id="cBudgetOut" for="cBudget">$3,000</output><input type="range" id="cBudget" min="500" max="30000" step="500" value="3000"></div>
+            <div class="calc-row"><label for="cCpl" data-i18n="calc.cpl">Cost per lead</label><output id="cCplOut" for="cCpl">$40</output><input type="range" id="cCpl" min="5" max="300" step="5" value="40"></div>
+            <div class="calc-row"><label for="cClose" data-i18n="calc.close">Leads that become customers</label><output id="cCloseOut" for="cClose">10%</output><input type="range" id="cClose" min="1" max="60" step="1" value="10"></div>
+            <div class="calc-row"><label for="cSale" data-i18n="calc.sale">Average sale</label><output id="cSaleOut" for="cSale">$1,500</output><input type="range" id="cSale" min="100" max="20000" step="100" value="1500"></div>
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="calc-row calc-better"><label for="cBetter" data-i18n="calc.better">If cost per lead and close rate each improved by</label><output id="cBetterOut" for="cBetter">20%</output><input type="range" id="cBetter" min="5" max="50" step="5" value="20"></div>
+          <div class="calc-chart">
+            <div class="calc-col"><b class="calc-bar now" aria-hidden="true"></b><small data-i18n="calc.now">Today</small><strong class="num" id="cNow">$11,250</strong><span><span id="cLeads">75</span> <span data-i18n="calc.leads">leads a month</span></span></div>
+            <div class="calc-col"><b class="calc-bar then" aria-hidden="true"></b><small data-i18n="calc.then">Improved</small><strong class="num" id="cThen">$16,875</strong><span><span id="cLeads2">94</span> <span data-i18n="calc.leads">leads a month</span></span></div>
+          </div>
+          <p class="calc-gain" aria-live="polite"><strong id="cGain">+$5,625</strong> <span data-i18n="calc.gain">in sales a month, on the same ad budget</span></p>
+          <a href="/contact/" class="btn btn-orange" data-i18n="hero.cta1b">Book a free consultation</a>
+          <p class="calc-note" data-i18n="calc.note">This is arithmetic on the numbers you enter. It isn't a forecast or a promise.</p>
         </div>
       </div>
     </section>
@@ -279,15 +315,16 @@
   </footer>
 
   <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
-    <p data-i18n="consent.text">We use cookies to understand how visitors use our site and to improve it. You can accept or decline analytics cookies.</p>
+    <p data-i18n="consent.short">Can we use analytics cookies to improve this site?</p>
     <div class="consent-actions">
       <button type="button" class="btn btn-ghost btn-sm" id="consentDecline" data-i18n="consent.decline">Decline</button>
       <button type="button" class="btn btn-orange btn-sm" id="consentAccept" data-i18n="consent.accept">Accept</button>
     </div>
   </div>
 
-  <script defer src="/i18n.js?v=ff63f50eae"></script>
-  <script defer src="/analytics.js?v=ff63f50eae"></script>
-  <script defer src="/script.js?v=ff63f50eae"></script>
+  <script defer src="/i18n.js?v=9154f2c3c0"></script>
+  <script defer src="/analytics.js?v=9154f2c3c0"></script>
+  <script defer src="/script.js?v=9154f2c3c0"></script>
+  <script defer src="/scenes.js?v=9154f2c3c0"></script>
 </body>
 </html>
