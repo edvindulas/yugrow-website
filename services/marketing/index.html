@@ -24,7 +24,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('yugrow-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.min.css?v=9154f2c3c0">
+  <link rel="stylesheet" href="/styles.min.css?v=6c0e9a4356">
 </head>
 <body id="top" data-page="marketing">
   <!-- ===== Header ===== -->
@@ -81,53 +81,36 @@
       </div>
     </section>
 
-    <!-- ===== Scroll story: one lead from ad click to won deal ===== -->
-    <section class="story story-lead pillar-1" data-story data-step="5">
-      <div class="container story-grid">
-        <div class="story-head">
+    <!-- ===== Story cards: one lead from ad click to won deal ===== -->
+    <section class="story story-lead pillar-1" data-cards>
+      <div class="container">
+        <div class="cards-head">
           <h2 data-i18n="mks.title">Follow one lead from click to sale</h2>
+          <div class="cards-nav"><button type="button" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
         </div>
-        <figure class="story-pin" aria-label="Illustrative example of one lead, from ad click to sale">
-          <div class="story-stage" aria-hidden="true">
-            <div class="shot shot-ad" data-at="1">
-              <div class="ad">
-                <svg class="ad-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#0b2153"/><circle cx="238" cy="66" r="34" fill="#ff6a45"/><path d="M0 104h320v76H0z" fill="#123a8f"/><g fill="#1a6dff"><path d="M40 112h52l-14 18H22zM104 112h52l-6 18H92zM168 112h52l4 18h-60zM232 112h52l14 18h-58z"/><path d="M16 136h58l-20 30H-10zM88 136h60l-8 30H72zM162 136h62l4 30h-70zM238 136h62l22 30h-76z" opacity=".75"/></g><path d="M28 104V62h64v42M20 64l40-26 40 26" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
-                <div class="ad-copy"><strong data-i18n="mks.ad">A new patio, ready before summer</strong><span class="ad-btn" data-i18n="mks.adb">Get a quote</span></div>
-              </div>
-              <p class="shot-cap"><span data-i18n="ab.b">Ad B</span><b>3.4%</b><span data-i18n="ab.ctr">Click rate</span></p>
-            </div>
-            <div class="shot shot-form" data-at="2">
-              <p class="form-t" data-i18n="mks.ft">Get your patio quote</p>
-              <div class="fld"><small data-i18n="form.name">Full name</small><span>Sarah K.</span></div>
-              <div class="fld"><small data-i18n="mks.f2">Project</small><span data-i18n="mks.f2v">Patio, about 300 sq ft</span></div>
-              <div class="fld-btn" data-i18n="mks.f3">Send request</div>
-            </div>
-            <div class="shot shot-crm" data-at="3">
-              <div class="rec rec-on"><strong>Sarah K.</strong><em data-i18n="dash.p1">New lead</em><span>Google Ads, <span data-i18n="ab.b">Ad B</span></span></div>
-              <div class="rec"><strong>Daniel R.</strong><em data-i18n="dash.p2">Contacted</em><span>Meta</span></div>
-              <div class="rec"><strong>Mia T.</strong><em data-i18n="dash.p3">Qualified</em><span>TikTok</span></div>
-            </div>
-            <div class="shot shot-call" data-at="4">
-              <p class="call-day" data-i18n="mks.day">Tuesday</p>
-              <p class="call-time num">10:30</p>
-              <p class="call-who"><strong>Sarah K.</strong> <span data-i18n="mks.visit">Site visit booked</span></p>
-            </div>
-            <div class="shot shot-won is-on" data-at="5">
-              <small data-i18n="j4.t">Deal won</small>
-              <p class="won-n num">$4,800</p>
-              <p data-i18n="sc.mkr">traced to Ad B</p>
-            </div>
-          </div>
-          <div class="trace" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></div>
-          <figcaption class="sample-note" data-i18n="show.note">Illustrative example with sample data.</figcaption>
-        </figure>
-        <ol class="story-steps">
-          <li><h3 data-i18n="mks.1t">Someone sees your ad and clicks</h3><p data-i18n="mks.1d">Three versions of the ad are running. This one is winning, so it gets more of the budget.</p><ul class="step-items"><li data-i18n="p1.3">Paid advertising and campaign management</li><li data-i18n="p1.1">Brand strategy and creative development</li></ul></li>
-          <li><h3 data-i18n="mks.2t">The page answers their question</h3><p data-i18n="mks.2d">It loads fast, matches the ad and asks for only what you need. A visitor becomes a lead.</p><ul class="step-items"><li data-i18n="p1.2">Website design, development and optimization</li><li data-i18n="p1.4">Social media, content marketing and SEO</li></ul></li>
-          <li><h3 data-i18n="mks.3t">The lead lands in your CRM</h3><p data-i18n="mks.3d">Name, request and source are saved together, so nobody has to ask where it came from.</p><ul class="step-items"><li data-i18n="p1.5">Marketing analytics and AI-assisted automation</li></ul></li>
-          <li><h3 data-i18n="mks.4t">Your team makes the call</h3><p data-i18n="mks.4d">The most promising leads are at the top of the list. This one books a visit.</p></li>
-          <li><h3 data-i18n="mks.5t">The sale is traced back to the ad</h3><p data-i18n="mks.5d">You see what each ad earned, and next month's budget follows it.</p></li>
+        <ol class="cards" tabindex="0" aria-label="Steps, scrolls sideways">
+          <li>
+            <div class="card-pic" aria-hidden="true"><div class="shot shot-ad">              <div class="ad"><svg class="ad-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#0b2153"/><circle cx="238" cy="66" r="34" fill="#ff6a45"/><path d="M0 104h320v76H0z" fill="#123a8f"/><g fill="#1a6dff"><path d="M40 112h52l-14 18H22zM104 112h52l-6 18H92zM168 112h52l4 18h-60zM232 112h52l14 18h-58z"/><path d="M16 136h58l-20 30H-10zM88 136h60l-8 30H72zM162 136h62l4 30h-70zM238 136h62l22 30h-76z" opacity=".75"/></g><path d="M28 104V62h64v42M20 64l40-26 40 26" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg><div class="ad-copy"><strong data-i18n="mks.ad">A new patio, ready before summer</strong><span class="ad-btn" data-i18n="mks.adb">Get a quote</span></div></div><p class="shot-cap"><span data-i18n="ab.b">Ad B</span><b>3.4%</b><span data-i18n="ab.ctr">Click rate</span></p></div></div>
+            <h3 data-i18n="mks.1t">Someone sees your ad and clicks</h3><p data-i18n="mks.1d">Three versions of the ad are running. This one is winning, so it gets more of the budget.</p><ul class="step-items"><li data-i18n="p1.3">Paid advertising and campaign management</li><li data-i18n="p1.1">Brand strategy and creative development</li></ul>
+          </li>
+          <li>
+            <div class="card-pic" aria-hidden="true"><div class="shot shot-form">              <p class="form-t" data-i18n="mks.ft">Get your patio quote</p><div class="fld"><small data-i18n="form.name">Full name</small><span>Sarah K.</span></div><div class="fld"><small data-i18n="mks.f2">Project</small><span data-i18n="mks.f2v">Patio, about 300 sq ft</span></div><div class="fld-btn" data-i18n="mks.f3">Send request</div></div></div>
+            <h3 data-i18n="mks.2t">The page answers their question</h3><p data-i18n="mks.2d">It loads fast, matches the ad and asks for only what you need. A visitor becomes a lead.</p><ul class="step-items"><li data-i18n="p1.2">Website design, development and optimization</li><li data-i18n="p1.4">Social media, content marketing and SEO</li></ul>
+          </li>
+          <li>
+            <div class="card-pic" aria-hidden="true"><div class="shot shot-crm">              <div class="rec rec-on"><strong>Sarah K.</strong><em data-i18n="dash.p1">New lead</em><span>Google Ads, <span data-i18n="ab.b">Ad B</span></span></div><div class="rec"><strong>Daniel R.</strong><em data-i18n="dash.p2">Contacted</em><span>Meta</span></div><div class="rec"><strong>Mia T.</strong><em data-i18n="dash.p3">Qualified</em><span>TikTok</span></div></div></div>
+            <h3 data-i18n="mks.3t">The lead lands in your CRM</h3><p data-i18n="mks.3d">Name, request and source are saved together, so nobody has to ask where it came from.</p><ul class="step-items"><li data-i18n="p1.5">Marketing analytics and AI-assisted automation</li></ul>
+          </li>
+          <li>
+            <div class="card-pic" aria-hidden="true"><div class="shot shot-call">              <p class="call-day" data-i18n="mks.day">Tuesday</p><p class="call-time num">10:30</p><p class="call-who"><strong>Sarah K.</strong> <span data-i18n="mks.visit">Site visit booked</span></p></div></div>
+            <h3 data-i18n="mks.4t">Your team makes the call</h3><p data-i18n="mks.4d">The most promising leads are at the top of the list. This one books a visit.</p>
+          </li>
+          <li>
+            <div class="card-pic" aria-hidden="true"><div class="shot shot-won">              <small data-i18n="j4.t">Deal won</small><p class="won-n num">$4,800</p><p data-i18n="sc.mkr">traced to Ad B</p></div></div>
+            <h3 data-i18n="mks.5t">The sale is traced back to the ad</h3><p data-i18n="mks.5d">You see what each ad earned, and next month's budget follows it.</p>
+          </li>
         </ol>
+        <p class="sample-note" data-i18n="show.note">Illustrative example with sample data.</p>
       </div>
     </section>
 
@@ -282,9 +265,9 @@
     </div>
   </div>
 
-  <script defer src="/i18n.js?v=9154f2c3c0"></script>
-  <script defer src="/analytics.js?v=9154f2c3c0"></script>
-  <script defer src="/script.js?v=9154f2c3c0"></script>
-  <script defer src="/scenes.js?v=9154f2c3c0"></script>
+  <script defer src="/i18n.js?v=6c0e9a4356"></script>
+  <script defer src="/analytics.js?v=6c0e9a4356"></script>
+  <script defer src="/script.js?v=6c0e9a4356"></script>
+  <script defer src="/scenes.js?v=6c0e9a4356"></script>
 </body>
 </html>

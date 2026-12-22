@@ -73,55 +73,13 @@ if (heroVideo && !reduce) {
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 }
 
-// Motion that can never hide content.
-// Everything is fully visible in the HTML and CSS. When an element scrolls into view it gets
-// the class "play", which only animates decoration (bars, lines, icons) or replays a number
-// from 0 to the value already written in the page. If anything fails, the page simply stays still.
-(function () {
-  if (reduce) return;
-  const root = document.documentElement;
-  root.classList.add('motion');
-
-  // numbers: count up to the value already in the page, then restore the exact original text
-  function countUp(el) {
-    if (el.dataset.counted) return;
-    el.dataset.counted = '1';
-    const original = el.textContent;
-    const m = original.match(/^(\D*)(\d+(?:[.,]\d+)?)(.*)$/s);
-    if (!m) return;
-    const target = parseFloat(m[2].replace(',', '.'));
-    const decimals = (m[2].split(/[.,]/)[1] || '').length;
-    const t0 = performance.now(), dur = 1600;
-    const tick = now => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = k < 1 ? m[1] + (target * e).toFixed(decimals) + m[3] : original;
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-  const play = el => {
-    el.classList.add('play');
-    el.querySelectorAll('[data-count], .case-num').forEach(countUp);
-    if (el.matches('[data-count], .case-num')) countUp(el);
-  };
-
-  const targets = document.querySelectorAll('.dash, .abtest');
-  if (!('IntersectionObserver' in window)) { targets.forEach(play); return; }
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    play(en.target);
-    io.unobserve(en.target);
-  }), { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
-  targets.forEach(el => io.observe(el));
-
-  // header: a firmer edge once the page has scrolled
-  const header = document.querySelector('.site-header');
-  if (header) {
-    const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-})();
+// Header: a firmer edge once the page has scrolled
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+  const onScroll = () => siteHeader.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 
 // Contact form (homepage and contact page): sends the lead to Web3Forms, which emails it
 // to hello@yugrowagency.com, then goes to the thank-you page. If the service can't be
@@ -198,54 +156,26 @@ if (form) {
   });
 }
 
-// Hero scenes: one animated example per pillar. Tabs switch them; they rotate on their own until someone picks one.
+// Example scenes: one per pillar, switched by the tabs
 (() => {
   const box = document.querySelector('.scenes');
   if (!box) return;
   const tabs = [...box.querySelectorAll('[role="tab"]')];
-  const fmt = n => n.toLocaleString('en-US');
-  function count(scene) {
-    scene.querySelectorAll('[data-to]').forEach(el => {
-      const to = +el.dataset.to, pre = el.dataset.pre || '', post = el.dataset.post || '';
-      if (reduce) { el.textContent = pre + fmt(to) + post; return; }
-      const start = performance.now(), dur = 1100;
-      const step = now => {
-        const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = pre + fmt(Math.round(to * e)) + post;
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }
   function show(i, focus) {
     tabs.forEach((t, j) => {
-      const on = j === i, panel = document.getElementById(t.getAttribute('aria-controls'));
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      panel.classList.toggle('is-on', on);
-      panel.classList.remove('play');
-      if (on) { void panel.offsetWidth; panel.classList.add('play'); count(panel); }
+      t.setAttribute('aria-selected', j === i);
+      t.tabIndex = j === i ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-on', j === i);
     });
     if (focus) tabs[i].focus();
   }
-  let cur = 0, timer = null;
-  const stop = () => { clearInterval(timer); timer = null; };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { stop(); cur = i; show(i); });
+    t.addEventListener('click', () => show(i));
     t.addEventListener('keydown', e => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      e.preventDefault(); stop(); cur = (i + d + tabs.length) % tabs.length; show(cur, true);
+      if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
     });
   });
-  show(0);
-  if (!reduce) {
-    timer = setInterval(() => { cur = (cur + 1) % tabs.length; show(cur); }, 6500);
-    box.addEventListener('pointerenter', stop, { once: true });
-    box.addEventListener('focusin', stop, { once: true });
-    // Scenes differ in height: once the card scrolls out of view, stop rotating so the page below never shifts
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting && timer) stop(); }).observe(box);
-  }
 })();
 
 // ===== Chat-style enquiry: a scripted conversation (no AI) that sends the same lead email as the form =====
