@@ -3,8 +3,8 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Old one-page links (e.g. yugrowagency.com/#about) now live on their own pages
 if (page === 'home') {
-  const moved = { '#services': '/services/', '#process': '/how-it-works/', '#faq': '/how-it-works/#faq', '#results': '/results/', '#about': '/about/' };
-  if (moved[location.hash]) location.replace(moved[location.hash] + location.search);
+  const moved = { '#services': '/services/', '#process': '/how-it-works/', '#faq': '/how-it-works/#faq', '#results': '/', '#about': '/about/' };
+  if (moved[location.hash]) location.replace((window.langPrefix || '') + moved[location.hash] + location.search);
 }
 
 // Mobile menu
@@ -132,10 +132,7 @@ if (form) {
   const btn = form.querySelector('button[type="submit"]');
   let sending = false;
 
-  const thankYouUrl = () => {
-    const lang = document.documentElement.lang;
-    return '/thank-you.html' + (lang && lang !== 'en' ? '?lang=' + lang : '');
-  };
+  const thankYouUrl = () => (window.langPrefix || '') + '/thank-you.html';
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -473,7 +470,7 @@ if (form) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
 
   // Booking buttons open the chat; the full form stays on the contact page as a fallback
-  document.querySelectorAll('a[href="/contact/"], a[href="#contact"]').forEach(a => {
+  document.querySelectorAll('a[href$="/contact/"], a[href="#contact"]').forEach(a => {
     if (page === 'contact' || page === 'thank-you') return;
     a.addEventListener('click', e => { e.preventDefault(); if (typeof closeMenu === 'function') closeMenu(); open(a.dataset.i18n === 'pk.cta' ? 'all' : undefined); });
   });

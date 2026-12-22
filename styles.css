@@ -206,14 +206,14 @@ h3 { font-size: var(--text-title); letter-spacing: -0.01em; line-height: 1.25; f
   border: 1px solid var(--color-rule-2); border-radius: var(--radius-card);
 }
 .lang.open .lang-menu { display: block; }
-.lang-menu button {
+.lang-menu a {
   display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 10px 12px;
   background: none; border: 0; border-radius: var(--radius-chip); color: var(--color-ink);
-  font: 400 .95rem var(--font-body); text-align: left; cursor: pointer;
+  font: 400 .95rem var(--font-body); text-align: left; text-decoration: none; cursor: pointer;
 }
-.lang-menu button:hover { background: var(--color-paper-3); }
-.lang-menu button[aria-checked="true"] { color: var(--color-accent-text); font-weight: 700; }
-.lang-menu button[aria-checked="true"]::after { content: "✓"; }
+.lang-menu a:hover { background: var(--color-paper-3); }
+.lang-menu a[aria-current] { color: var(--color-accent-text); font-weight: 700; }
+.lang-menu a[aria-current]::after { content: "✓"; }
 .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--color-ink); }
 .nav-toggle span { display: block; width: 22px; height: 2px; background: currentColor; margin: 5px 0; transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out); }
 
