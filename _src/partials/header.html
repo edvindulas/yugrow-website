@@ -20,14 +20,14 @@
       <div class="lang" id="lang">
         <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Choose language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          <span id="langCurrent">EN</span>
+          <span id="langCurrent">{{lang_code}}</span>
           <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <ul class="lang-menu" id="langMenu">
-          <li><button type="button" data-lang="en" lang="en" aria-checked="true">English</button></li>
-          <li><button type="button" data-lang="bs" lang="bs" aria-checked="false">Bosanski</button></li>
-          <li><button type="button" data-lang="de" lang="de" aria-checked="false">Deutsch</button></li>
-          <li><button type="button" data-lang="es" lang="es" aria-checked="false">Español</button></li>
+        <ul class="lang-menu" id="langMenu" data-translated="{{lang_full}}">
+          <li><a href="{{lang_en}}" data-lang="en" lang="en" hreflang="en">English</a></li>
+          <li><a href="{{lang_bs}}" data-lang="bs" lang="bs" hreflang="bs">Bosanski</a></li>
+          <li><a href="{{lang_de}}" data-lang="de" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="{{lang_es}}" data-lang="es" lang="es" hreflang="es">Español</a></li>
         </ul>
       </div>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light mode">

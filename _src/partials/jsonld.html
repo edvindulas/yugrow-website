@@ -1,47 +1,129 @@
   <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": "https://yugrowagency.com/#organization",
-  "name": "YU/GROW",
-  "alternateName": "YU/GROW Agency",
-  "url": "https://yugrowagency.com/",
-  "logo": "https://yugrowagency.com/assets/apple-touch-icon.png",
-  "image": "https://yugrowagency.com/assets/og-image.png",
-  "description": "Marketing, business development and financial advisory for businesses of every size: digital marketing, sales intelligence reports, lead generation, financial planning and analytics.",
-  "email": "hello@yugrowagency.com",
-  "areaServed": [
-    "US",
-    "GB",
-    "EU",
-    "BA"
-  ],
-  "founder": [
-    { "@type": "Person", "name": "Ajdin Mekić", "honorificSuffix": "MBA", "jobTitle": "Co-founder", "image": "https://yugrowagency.com/assets/team/ajdin-640.jpg", "sameAs": ["https://www.linkedin.com/in/ajdin-mekic-mba-27812b111"] }
-  ],
-  "knowsLanguage": [
-    "en",
-    "bs",
-    "de",
-    "es"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressRegion": "WA",
-    "addressCountry": "US"
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://yugrowagency.com/#website",
+   "name": "YU/GROW",
+   "alternateName": [
+    "YUGROW",
+    "YU/GROW Agency",
+    "yugrowagency.com"
+   ],
+   "url": "https://yugrowagency.com/",
+   "publisher": {
+    "@id": "https://yugrowagency.com/#organization"
+   }
   },
-  "location": [
-    { "@type": "Place", "address": { "@type": "PostalAddress", "addressRegion": "WA", "addressCountry": "US" } },
-    { "@type": "Place", "address": { "@type": "PostalAddress", "addressCountry": "BA" } }
-  ],
-  "hasOfferCatalog": {
+  {
+   "@type": "Organization",
+   "@id": "https://yugrowagency.com/#organization",
+   "name": "YU/GROW",
+   "alternateName": [
+    "YUGROW",
+    "YU/GROW Agency"
+   ],
+   "url": "https://yugrowagency.com/",
+   "logo": "https://yugrowagency.com/assets/logo-512.png",
+   "image": "https://yugrowagency.com/assets/og-image-2.png",
+   "description": "Growth agency for businesses of every size: marketing and digital strategy, business development and sales intelligence, and financial advisory and business analytics.",
+   "email": "hello@yugrowagency.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "hello@yugrowagency.com",
+    "url": "https://yugrowagency.com/contact/",
+    "availableLanguage": [
+     "en",
+     "bs",
+     "de",
+     "es"
+    ]
+   },
+   "address": [
+    {
+     "@type": "PostalAddress",
+     "addressRegion": "WA",
+     "addressCountry": "US"
+    },
+    {
+     "@type": "PostalAddress",
+     "addressLocality": "Sarajevo",
+     "addressCountry": "BA"
+    }
+   ],
+   "areaServed": [
+    "United States",
+    "United Kingdom",
+    "Europe",
+    "Bosnia and Herzegovina"
+   ],
+   "founder": {
+    "@type": "Person",
+    "name": "Ajdin Mekić",
+    "honorificSuffix": "MBA",
+    "jobTitle": "Co-founder, Financial Advisory & Operations",
+    "image": "https://yugrowagency.com/assets/team/ajdin-640.jpg",
+    "sameAs": [
+     "https://www.linkedin.com/in/ajdin-mekic-mba-27812b111"
+    ]
+   },
+   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Services",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marketing and Digital Strategy", "url": "https://yugrowagency.com/services/marketing/" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business Development and Sales Intelligence", "url": "https://yugrowagency.com/services/business-development/" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Financial Advisory and Business Analytics", "url": "https://yugrowagency.com/services/financial-advisory/" } }
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Marketing and Digital Strategy",
+       "url": "https://yugrowagency.com/services/marketing/"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Business Development and Sales Intelligence",
+       "url": "https://yugrowagency.com/services/business-development/"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Financial Advisory and Business Analytics",
+       "url": "https://yugrowagency.com/services/financial-advisory/"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Paid Ads Management",
+       "url": "https://yugrowagency.com/services/paid-ads-management/"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "B2B Lead Generation",
+       "url": "https://yugrowagency.com/services/b2b-lead-generation/"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Outsourced FP&A",
+       "url": "https://yugrowagency.com/services/outsourced-fpa/"
+      }
+     }
     ]
+   }
   }
+ ]
 }
   </script>

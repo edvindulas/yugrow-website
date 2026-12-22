@@ -1,7 +1,7 @@
 # YU/GROW website
 
-Static marketing site for YU/GROW, an AI-powered marketing agency based in Bosnia and Herzegovina.
-Plain HTML, CSS and JavaScript. No build step needed.
+Website of YU/GROW, a growth agency for marketing, business development and financial advisory, with offices in Washington State and Sarajevo.
+Plain HTML, CSS and JavaScript, built with one Python script.
 
 ## Files
 The pages are generated. **Edit files in `_src/`, then run `python3 _src/build.py`.**
@@ -36,12 +36,18 @@ The pages are generated. **Edit files in `_src/`, then run `python3 _src/build.p
 In **Settings → Pages → Custom domain**, enter your domain (e.g. `yugrowagency.com`). At your domain registrar, add the DNS records GitHub shows you, then turn on **Enforce HTTPS**.
 
 ## Languages
-The site switches between English, Bosnian, German and Spanish from the globe button in the header.
-- English text lives in `index.html`. Each translatable element has a `data-i18n="key"` attribute.
-- Translations live in `i18n/<lang>.json`, using the same keys as the pages. Edit the text, keep the keys.
-- If you change English text in `index.html`, update the same key in the `i18n/*.json` files so the other languages match.
-- Link straight to a language with `?lang=bs`, `?lang=de` or `?lang=es`.
-- First-time visitors get their browser's language automatically; their choice is remembered after that.
+Every page is built once per language: English at `/`, Bosnian at `/bs/`, German at `/de/`, Spanish at `/es/`.
+- English text lives in `_src/pages/`. Each translatable element has a `data-i18n="key"` attribute.
+- Translations live in `i18n/<lang>.json`, using the same keys. The build stops if a key is missing.
+- Page titles and descriptions are the keys `meta.<page>.title` and `meta.<page>.desc`.
+- A page with `"langs": false` at the top is English only. Wrap links to it in `<!-- en-only -->` and `<!-- /en-only -->`.
+- `?lang=bs`, `?lang=de` and `?lang=es` forward to the matching page.
+- First-time visitors on an English page are forwarded to their browser's language; their choice is remembered after that.
+
+## Search
+- Company details for Google are in `_src/partials/jsonld.html` (English homepage).
+- The finance dashboard in `demos/` must keep its `noindex` tag when it is rebuilt.
+- The share image is `assets/og-image-2.png`. Use a new file name when it changes, because social networks cache it.
 
 ## Analytics (Google Analytics 4)
 `analytics.js` loads GA4 only after a visitor accepts the cookie banner (GDPR-friendly).
