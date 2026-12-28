@@ -79,7 +79,7 @@
   "chat.ph": "Type here",
   "chat.go": "Send message",
   "chat.sending": "Sending…",
-  "chat.done": "Sent. Thanks, {name}! We'll reach out within one business day, the way you prefer, to book your free 30-minute consultation.",
+  "chat.done": "Sent. Thanks, {name}! We'll reach out within one business day, the way you prefer, to book your free 30-minute strategy call.",
   "chat.fail": "We couldn't send that automatically."
  }
 };

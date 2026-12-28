@@ -174,7 +174,7 @@ if (form) {
       const lines = ['Name: ' + (fd.get('name') || ''), 'Email: ' + (fd.get('email') || ''), 'Phone: ' + (fd.get('phone') || ''),
         'Website: ' + (fd.get('website') || ''), 'Needs: ' + interest];
       const mail = document.createElement('a');
-      mail.href = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent(lines.join('\n'));
+      mail.href = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free strategy call request') + '&body=' + encodeURIComponent(lines.join('\n'));
       mail.textContent = t('js.mailto');
       note.textContent = t('js.error2') + ' ';
       note.appendChild(mail);
@@ -183,7 +183,7 @@ if (form) {
       }
       sending = false;
       btn.disabled = false;
-      btn.textContent = t('form.submit2');
+      btn.textContent = t('form.submit3');
     }
   });
 
@@ -191,9 +191,38 @@ if (form) {
   window.addEventListener('pageshow', () => {
     sending = false;
     btn.disabled = false;
-    btn.textContent = t('form.submit2');
+    btn.textContent = t('form.submit3');
   });
 }
+
+// Booking calendar on the contact page. It comes from HighLevel, which may set cookies, so it loads only when a
+// visitor asks for it: through a booking button (/contact/#book) or "See available times".
+(() => {
+  const card = document.getElementById('booking');
+  if (!card) return;
+  const frame = document.getElementById('bookingFrame'), start = card.querySelector('.booking-start');
+  let loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    const id = card.dataset.calendar, f = document.createElement('iframe');
+    f.src = 'https://api.leadconnectorhq.com/widget/booking/' + id;
+    f.id = id + '_booking';
+    f.title = card.querySelector('.booking-title').textContent;
+    f.setAttribute('scrolling', 'no');
+    const s = document.createElement('script'); // HighLevel's own script: fits the frame's height to the calendar
+    s.src = 'https://link.msgsndr.com/js/form_embed.js';
+    s.onerror = () => f.setAttribute('scrolling', 'yes');
+    frame.append(f, s);
+    start.hidden = true; frame.hidden = false;
+    document.body.classList.add('calendar-open'); // the floating chat button would cover the time slots
+    if (window.track) window.track('calendar_open', { form_page: page });
+  }
+  document.getElementById('bookingOpen').addEventListener('click', load);
+  document.querySelectorAll('a[href$="#book"]').forEach(a => a.addEventListener('click', load));
+  window.addEventListener('hashchange', () => { if (location.hash === '#book') load(); });
+  if (location.hash === '#book') load();
+})();
 
 // Hero scenes: one animated example per pillar. Tabs switch them; they rotate on their own until someone picks one.
 (() => {
@@ -446,7 +475,7 @@ if (form) {
       if (window.track) window.track('generate_lead', { form: 'chat', interest, form_page: page });
     } catch (err) {
       busy = false;
-      const mail = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free consultation request') + '&body=' + encodeURIComponent('Name: ' + A.name.val + '\nEmail: ' + A.email.val + '\nPhone: ' + ((A.phone && A.phone.val) || '') + '\nWebsite: ' + (A.website.val || '') + '\n' + details);
+      const mail = 'mailto:hello@yugrowagency.com?subject=' + encodeURIComponent('Free strategy call request') + '&body=' + encodeURIComponent('Name: ' + A.name.val + '\nEmail: ' + A.email.val + '\nPhone: ' + ((A.phone && A.phone.val) || '') + '\nWebsite: ' + (A.website.val || '') + '\n' + details);
       box.innerHTML = '<p class="chat-legal">' + esc(tr('chat.fail')) + ' <a href="' + mail + '">' + esc(tr('js.mailto')) + '</a></p>';
       if (window.track) window.track('form_error', { reason: String(err && err.message || 'error').slice(0, 100), form: 'chat' });
     }
@@ -469,7 +498,7 @@ if (form) {
   panel.querySelector('.chat-x').addEventListener('click', close);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(); });
 
-  // Booking buttons open the chat; the full form stays on the contact page as a fallback
+  // "Ask us" links open the chat. Booking buttons go to the calendar on the contact page (/contact/#book)
   document.querySelectorAll('a[href$="/contact/"], a[href="#contact"]').forEach(a => {
     if (page === 'contact' || page === 'thank-you') return;
     a.addEventListener('click', e => { e.preventDefault(); if (typeof closeMenu === 'function') closeMenu(); open(a.dataset.i18n === 'pk.cta' ? 'all' : undefined); });

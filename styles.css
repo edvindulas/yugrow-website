@@ -462,6 +462,24 @@ h3 { font-size: var(--text-title); letter-spacing: -0.01em; line-height: 1.25; f
 .cta { scroll-margin-top: var(--header-h); }
 .next-steps { border-top: 1px solid var(--color-rule); }
 
+/* ===== Booking calendar ===== */
+.booking { scroll-margin-top: var(--header-h); }
+.booking + .cta { border-top: 1px solid var(--color-rule); }
+.booking-card { display: grid; gap: var(--space-lg); min-width: 0; background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: clamp(24px, 3vw, 40px); }
+.booking-title { font-size: var(--text-title); font-weight: 700; letter-spacing: -0.01em; }
+.booking-start { display: grid; gap: var(--space-md); }
+.booking-start[hidden], .booking-frame[hidden] { display: none; }
+.booking-start p, .booking-help { margin: 0; }
+.booking-start .btn { min-height: 52px; font-size: 1rem; }
+.booking-frame { background: #fff; border-radius: var(--radius-control); overflow: hidden; }
+.booking-frame iframe { display: block; width: 100%; min-height: 720px; border: 0; }
+.calendar-open .chat-fab { display: none; }
+.booking-help { font-size: var(--text-sm); color: var(--color-muted); }
+.booking-help a { color: var(--color-ink); font-weight: 700; }
+@media (max-width: 960px) {
+  .booking-card:has(.booking-frame:not([hidden])) { padding-inline: var(--space-sm); }
+}
+
 /* ===== Thank you ===== */
 .ty { padding-block: var(--section-gap); }
 .ty-inner { display: grid; gap: var(--space-lg); }
