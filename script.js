@@ -224,25 +224,11 @@ if (form) {
   if (location.hash === '#book') load();
 })();
 
-// Hero scenes: one animated example per pillar. Tabs switch them; they rotate on their own until someone picks one.
+// Hero scenes: one example per pillar. They change only when someone picks a tab.
 (() => {
   const box = document.querySelector('.scenes');
   if (!box) return;
   const tabs = [...box.querySelectorAll('[role="tab"]')];
-  const fmt = n => n.toLocaleString('en-US');
-  function count(scene) {
-    scene.querySelectorAll('[data-to]').forEach(el => {
-      const to = +el.dataset.to, pre = el.dataset.pre || '', post = el.dataset.post || '';
-      if (reduce) { el.textContent = pre + fmt(to) + post; return; }
-      const start = performance.now(), dur = 1100;
-      const step = now => {
-        const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = pre + fmt(Math.round(to * e)) + post;
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }
   function show(i, focus) {
     tabs.forEach((t, j) => {
       const on = j === i, panel = document.getElementById(t.getAttribute('aria-controls'));
@@ -250,28 +236,20 @@ if (form) {
       t.tabIndex = on ? 0 : -1;
       panel.classList.toggle('is-on', on);
       panel.classList.remove('play');
-      if (on) { void panel.offsetWidth; panel.classList.add('play'); count(panel); }
+      if (on) { void panel.offsetWidth; panel.classList.add('play'); }
     });
     if (focus) tabs[i].focus();
   }
-  let cur = 0, timer = null;
-  const stop = () => { clearInterval(timer); timer = null; };
+  let cur = 0;
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { stop(); cur = i; show(i); });
+    t.addEventListener('click', () => { cur = i; show(i); });
     t.addEventListener('keydown', e => {
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (!d) return;
-      e.preventDefault(); stop(); cur = (i + d + tabs.length) % tabs.length; show(cur, true);
+      e.preventDefault(); cur = (i + d + tabs.length) % tabs.length; show(cur, true);
     });
   });
   show(0);
-  if (!reduce) {
-    timer = setInterval(() => { cur = (cur + 1) % tabs.length; show(cur); }, 6500);
-    box.addEventListener('pointerenter', stop, { once: true });
-    box.addEventListener('focusin', stop, { once: true });
-    // Scenes differ in height: once the card scrolls out of view, stop rotating so the page below never shifts
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting && timer) stop(); }).observe(box);
-  }
 })();
 
 // ===== Chat-style enquiry: a scripted conversation (no AI) that sends the same lead email as the form =====
@@ -442,7 +420,7 @@ if (form) {
   function confirm() {
     pending = null;
     const box = document.createElement('div'); box.className = 'chat-inline';
-    box.innerHTML = '<div class="chat-opts chat-final"><button type="button" class="btn btn-orange">' + esc(tr('chat.send')) + '</button><button type="button" class="chat-ghost">' + esc(tr('chat.restart')) + '</button></div><p class="chat-legal">' + tr('chat.privacy') + '</p>';
+    box.innerHTML = '<div class="chat-opts chat-final"><button type="button" class="btn btn-blue">' + esc(tr('chat.send')) + '</button><button type="button" class="chat-ghost">' + esc(tr('chat.restart')) + '</button></div><p class="chat-legal">' + tr('chat.privacy') + '</p>';
     log.appendChild(box); scroll();
     const [send, again] = box.querySelectorAll('button');
     again.addEventListener('click', restart);
@@ -531,7 +509,7 @@ if (form) {
   if (!box) return;
 
   const svg = box.querySelector('svg'), tip = box.querySelector('.fa-tip');
-  const W = 320, H = 140, L = 30, R = 6, T = 6, B = 18, max = 200;
+  const W = 320, H = 112, L = 30, R = 6, T = 6, B = 18, max = 200;
   const pw = W - L - R, ph = H - T - B, slot = pw / 12;
   const x = i => L + slot * i + slot / 2, y = v => T + ph - (v / max) * ph;
   const NS = 'http://www.w3.org/2000/svg';
@@ -551,7 +529,7 @@ if (form) {
   // Month names follow the language switcher
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   const bw = slot * 0.56;
-  const bars = actual.map((v, i) => el('rect', { class: 'bar', x: x(i) - bw / 2, y: y(v), width: bw, height: y(0) - y(v), rx: 2, style: 'animation-delay:' + (i * 0.05) + 's' }));
+  const bars = actual.map((v, i) => el('rect', { class: 'bar', x: x(i) - bw / 2, y: y(v), width: bw, height: y(0) - y(v), rx: 2 }));
   el('polyline', { class: 'budget', points: budget.map((v, i) => x(i) + ',' + y(v)).join(' ') });
   el('polyline', { class: 'fcast', points: forecast.map((v, i) => v == null ? null : x(i) + ',' + y(v)).filter(Boolean).join(' ') });
   forecast.forEach((v, i) => { if (v != null && i > 8) el('circle', { class: 'dot', cx: x(i), cy: y(v), r: 2.5 }); });

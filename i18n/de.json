@@ -581,7 +581,7 @@
  "sc.ebitda": "EBITDA seit Jahresbeginn",
  "sc.opex": "Betriebskosten",
  "sc.k6b": "Erkenntnis",
- "sc.far2": "Das EBITDA seit Jahresbeginn liegt 25% über Budget, getragen von höherem Umsatz, besseren Bruttomargen und niedrigeren Betriebskosten. Prüfen Sie Möglichkeiten, in Wachstum zu reinvestieren und die aktuelle Kosteneffizienz zu halten.",
+ "sc.far2": "Das EBITDA seit Jahresbeginn liegt 25% über Budget, getragen von höherem Umsatz, besseren Bruttomargen und niedrigeren Betriebskosten.",
  "sc.tap": "Für Details auf eine Karte tippen",
  "sc.margin2": "EBITDA-Marge",
  "sc.chartlbl": "Monatsumsatz von Januar bis Dezember in USD: Ist-Umsatz als Balken bis September, Budget als Linie und Prognose für Oktober bis Dezember als gestrichelte Linie.",
@@ -620,5 +620,8 @@
  "bk.note": "Der Kalender wird von HighLevel bereitgestellt, das eigene Cookies setzen kann. Lesen Sie unsere <a href=\"/privacy/\">Datenschutzerklärung</a>.",
  "bk.help": "Kein passender Termin oder der Kalender lädt nicht? <a href=\"#contact\">Schreiben Sie uns</a>.",
  "bk.formTitle": "Möchten Sie lieber erst schreiben?",
- "bk.formLead": "Erzählen Sie uns kurz von Ihrem Unternehmen. Wir antworten innerhalb eines Werktags."
+ "bk.formLead": "Erzählen Sie uns kurz von Ihrem Unternehmen. Wir antworten innerhalb eines Werktags.",
+ "p1.s": "Von den richtigen Kunden gefunden werden und sehen, woher jeder Lead kommt.",
+ "p2.s": "Unternehmen mit Kaufpotenzial finden und die Entscheider treffen.",
+ "p3.s": "Margen kennen, vorausplanen und wissen, was Wachstum kostet."
 }

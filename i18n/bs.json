@@ -581,7 +581,7 @@
  "sc.ebitda": "EBITDA od početka godine",
  "sc.opex": "Operativni troškovi",
  "sc.k6b": "Zaključak",
- "sc.far2": "EBITDA od početka godine je 25% iznad budžeta, zahvaljujući većim prihodima, boljim bruto maržama i nižim operativnim troškovima. Procijenite prilike za ulaganje u rast uz zadržavanje trenutne troškovne efikasnosti.",
+ "sc.far2": "EBITDA od početka godine je 25% iznad budžeta, zahvaljujući većim prihodima, boljim bruto maržama i nižim operativnim troškovima.",
  "sc.tap": "Dodirnite karticu za detalje",
  "sc.margin2": "EBITDA marža",
  "sc.chartlbl": "Mjesečni prihod od januara do decembra u USD: stvarni prihod kao stubići do septembra, budžet kao linija i prognoza za oktobar do decembar kao isprekidana linija.",
@@ -620,5 +620,8 @@
  "bk.note": "Kalendar pruža HighLevel, koji može postaviti vlastite kolačiće. Pročitajte našu <a href=\"/privacy/\">politiku privatnosti</a>.",
  "bk.help": "Nijedan termin vam ne odgovara ili se kalendar ne učitava? <a href=\"#contact\">Pošaljite nam poruku</a>.",
  "bk.formTitle": "Radije biste prvo pisali?",
- "bk.formLead": "Recite nam nešto o svom poslovanju i odgovorit ćemo u roku od jednog radnog dana."
+ "bk.formLead": "Recite nam nešto o svom poslovanju i odgovorit ćemo u roku od jednog radnog dana.",
+ "p1.s": "Neka vas pronađu pravi kupci i pratite odakle dolazi svaki upit.",
+ "p2.s": "Pronađite firme koje će vjerovatno kupiti i upoznajte ljude koji odlučuju.",
+ "p3.s": "Znajte svoje marže, planirajte unaprijed i procijenite koliko će rast koštati."
 }

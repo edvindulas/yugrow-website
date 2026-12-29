@@ -581,7 +581,7 @@
  "sc.ebitda": "EBITDA acumulado",
  "sc.opex": "Gastos operativos",
  "sc.k6b": "Conclusión",
- "sc.far2": "El EBITDA acumulado supera el presupuesto en un 25%, gracias a mayores ingresos, mejores márgenes brutos y menores gastos operativos. Evalúa oportunidades para reinvertir en crecimiento manteniendo la eficiencia de costes actual.",
+ "sc.far2": "El EBITDA acumulado supera el presupuesto en un 25%, gracias a mayores ingresos, mejores márgenes brutos y menores gastos operativos.",
  "sc.tap": "Toca una tarjeta para ver detalles",
  "sc.margin2": "Margen EBITDA",
  "sc.chartlbl": "Ingresos mensuales de enero a diciembre en USD: ingresos reales en barras hasta septiembre, presupuesto como línea y previsión de octubre a diciembre como línea discontinua.",
@@ -620,5 +620,8 @@
  "bk.note": "El calendario es de HighLevel, que puede instalar sus propias cookies. Lee nuestra <a href=\"/privacy/\">política de privacidad</a>.",
  "bk.help": "¿Ninguna hora te viene bien o el calendario no carga? <a href=\"#contact\">Envíanos un mensaje</a>.",
  "bk.formTitle": "¿Prefieres escribirnos primero?",
- "bk.formLead": "Cuéntanos un poco sobre tu negocio y te responderemos en un día hábil."
+ "bk.formLead": "Cuéntanos un poco sobre tu negocio y te responderemos en un día hábil.",
+ "p1.s": "Haz que te encuentren los clientes adecuados y mira de dónde viene cada contacto.",
+ "p2.s": "Encuentra empresas con potencial de compra y reúnete con quienes deciden.",
+ "p3.s": "Conoce tus márgenes, planifica y calcula cuánto costará crecer."
 }
