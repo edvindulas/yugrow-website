@@ -32,7 +32,7 @@
   <link rel="alternate" hreflang="de" href="https://yugrowagency.com/de/services/">
   <link rel="alternate" hreflang="es" href="https://yugrowagency.com/es/services/">
   <link rel="alternate" hreflang="x-default" href="https://yugrowagency.com/services/">
-  <link rel="stylesheet" href="/styles.min.css?v=2e3df51a23">
+  <link rel="stylesheet" href="/styles.min.css?v=6156841482">
 </head>
 <body id="top" data-page="services">
   <!-- ===== Header ===== -->
@@ -90,34 +90,39 @@
 
     <section class="section services-pillars">
       <div class="container">
-        <div class="pillars-grid">
-          <a class="pillar pillar-1" id="marketing" href="/de/services/marketing/">
-            <h3 data-i18n="p1.t">Marketing und digitale Strategie</h3>
-            <p class="pillar-tag" data-i18n="p1.tag">Marke aufbauen. Mehr Kunden gewinnen</p>
-            <p data-i18n="p1.d">Die richtigen Kunden zu Ihnen bringen und jeden Lead nachverfolgen, der daraus entsteht.</p>
-            <span class="pillar-go" data-i18n="pillar.link">Details ansehen</span>
-          </a>
-          <a class="pillar pillar-2" id="business-development" href="/de/services/business-development/">
-            <h3 data-i18n="p2.t">Geschäftsentwicklung und Sales Intelligence</h3>
-            <p class="pillar-tag" data-i18n="p2.tag">Chancen erkennen. Markt erweitern</p>
-            <p data-i18n="p2.d">Wir recherchieren potenzielle Kunden, identifizieren Entscheider und entwickeln gezielte Ansprachestrategien, damit Ihr Unternehmen neue Beziehungen knüpft, neue Märkte erschließt und eine stärkere Vertriebspipeline aufbaut.</p>
-            <span class="pillar-go" data-i18n="pillar.link">Details ansehen</span>
-          </a>
-          <a class="pillar pillar-3" id="financial-advisory" href="/de/services/financial-advisory/">
-            <h3 data-i18n="p3.t">Finanzberatung und Business Analytics</h3>
-            <p class="pillar-tag" data-i18n="p3.tag">Rentabilität steigern. Fundiert entscheiden</p>
-            <p data-i18n="p3.d">Verstehen Sie Ihre finanzielle Leistung, erkennen Sie Chancen für bessere Margen und bewerten Sie Wachstumsinvestitionen, mit Finanzplanung, maßgeschneidertem Reporting und Business Analytics.</p>
-            <span class="pillar-go" data-i18n="pillar.link">Details ansehen</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== All three: one line ===== -->
-    <section class="all-three">
-      <div class="container all-three-row">
-        <p data-i18n="pk.short">Sie brauchen alle drei? Jede läuft auf ihrer eigenen Spur, mit eigenen Zielen und eigenem Reporting.</p>
-        <a href="/de/contact/" class="text-link" data-i18n="pk.cta">Zu allen drei Säulen anfragen</a>
+        <ul class="rows svc-rows">
+          <li id="marketing">
+            <h2><a href="/de/services/marketing/" data-i18n="p1.t">Marketing und digitale Strategie</a></h2>
+            <ul class="svc-list">
+              <li data-i18n="p1.1">Markenstrategie und Kreativentwicklung</li>
+              <li data-i18n="p1.2">Website-Design, -Entwicklung und -Optimierung</li>
+              <li data-i18n="p1.3">Bezahlte Werbung und Kampagnenmanagement</li>
+              <li data-i18n="p1.4">Social Media, Content-Marketing und SEO</li>
+              <li data-i18n="p1.5">Marketing-Analytics und KI-gestützte Automatisierung</li>
+            </ul>
+          </li>
+          <li id="business-development">
+            <h2><a href="/de/services/business-development/" data-i18n="p2.t">Geschäftsentwicklung und Sales Intelligence</a></h2>
+            <ul class="svc-list">
+              <li data-i18n="bd.s1d">Marktforschung</li>
+              <li data-i18n="bd.s2d">Lead-Qualifizierung</li>
+              <li data-i18n="bd.s3d">Gezielte Ansprache</li>
+              <li data-i18n="bd.s4d">Vertriebsentwicklung</li>
+              <li data-i18n="bd.s5d">Beziehungsmanagement</li>
+            </ul>
+          </li>
+          <li id="financial-advisory">
+            <h2><a href="/de/services/financial-advisory/" data-i18n="p3.t">Finanzberatung und Business Analytics</a></h2>
+            <ul class="svc-list">
+              <li data-i18n="fa.c1t">Finanzplanung und -analyse</li>
+              <li data-i18n="fa.c2t">Rentabilitäts- und Kostenanalyse</li>
+              <li data-i18n="fa.c3t">Finanzmodellierung</li>
+              <li data-i18n="fa.c4t">Investitionsanalyse</li>
+              <li data-i18n="fa.c5t">Business Intelligence und Reporting</li>
+              <li data-i18n="fa.c6t">Operative Finanzen</li>
+            </ul>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -155,12 +160,12 @@
     <p data-i18n="consent.text">Wir verwenden Cookies, um zu verstehen, wie Besucher unsere Website nutzen, und sie zu verbessern. Sie können Analyse-Cookies akzeptieren oder ablehnen.</p>
     <div class="consent-actions">
       <button type="button" class="btn btn-ghost btn-sm" id="consentDecline" data-i18n="consent.decline">Ablehnen</button>
-      <button type="button" class="btn btn-orange btn-sm" id="consentAccept" data-i18n="consent.accept">Akzeptieren</button>
+      <button type="button" class="btn btn-blue btn-sm" id="consentAccept" data-i18n="consent.accept">Akzeptieren</button>
     </div>
   </div>
 
-  <script defer src="/i18n.js?v=2e3df51a23"></script>
-  <script defer src="/analytics.js?v=2e3df51a23"></script>
-  <script defer src="/script.js?v=2e3df51a23"></script>
+  <script defer src="/i18n.js?v=6156841482"></script>
+  <script defer src="/analytics.js?v=6156841482"></script>
+  <script defer src="/script.js?v=6156841482"></script>
 </body>
 </html>
